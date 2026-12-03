@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>Admin | Trader Capital FX</title>
+<link rel="icon" href="/assets/logo.png"><link rel="stylesheet" href="/style.css">
+<style>.w{max-width:720px;padding-top:20px}.bar{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.row{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:10px}.row div:first-child{min-width:0}.row b{display:block;overflow-wrap:anywhere}.row .btn{padding:7px 12px;box-shadow:none}#err{color:#ff6b6b;min-height:22px}</style></head><body>
+<div class="w">
+<div id="login" hidden class="card"><h2 class="g">Admin login</h2><form id="lf"><label>Password<input type="password" id="pw" autocomplete="current-password" required></label><p id="err"></p><button class="btn">Log in</button></form></div>
+<div id="app" hidden>
+<div class="row"><h2 class="g">Dashboard</h2><div><a class="btn o" href="/" target="_blank">View site</a> <button class="btn o" id="out">Log out</button></div></div>
+<div id="tabs" class="bar"></div>
+<form id="form" class="card"></form>
+<div id="list"></div></div></div>
+<script>
+const T={
+firms:{label:'Prop firms',f:[['name','Firm name'],['code','Discount code'],['discount','Discount (for example 10% off)'],['url','Firm link (https://...)'],['sort','Order (1 shows first)','number'],['active','Show on site','check']]},
+payout:{label:'Payouts',t:'posts',f:[['title','Title (for example Member payout, FundedNext)'],['amount','Amount (for example $2,400)'],['detail','Note','area'],['image','Proof image link (optional)'],['date','Date','date']]},
+trade:{label:'Trades',t:'posts',f:[['title','Trade (for example EURUSD long)'],['amount','Result (for example +3.2R)'],['detail','Analysis or note','area'],['image','Chart image link (optional)'],['date','Date','date']]}};
+let tab='firms',edit=null,rows=[];
+const $=s=>document.querySelector(s),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const show=v=>{$('#login').hidden=v;$('#app').hidden=!v};
+const api=(p,m='GET',b)=>fetch('/api/'+p,{method:m,body:b&&JSON.stringify(b)}).then(async r=>{const d=await r.json();if(r.status===401&&p!=='login'){show(0);throw d.error}if(!r.ok)throw d.error;return d});
+async function load(){const c=T[tab];rows=await api(c.t?'posts?type='+tab:'firms?all=1');draw()}
+function draw(){
+const c=T[tab],r=edit&&rows.find(x=>x.id==edit)||{};
+$('#tabs').innerHTML=Object.keys(T).map(k=>`<button class="btn ${k==tab?'':'o'}" data-t="${k}">${T[k].label}</button>`).join('');
+$('#form').innerHTML=`<h3>${edit?'Edit':'Add'} ${c.label.toLowerCase()}</h3><br>`+c.f.map(([k,l,t])=>{
+const v=r[k]??(k=='active'?1:k=='date'?new Date().toISOString().slice(0,10):'');
+return t=='area'?`<label>${l}<textarea name="${k}" rows="3">${e(v)}</textarea></label>`
+:t=='check'?`<label><input type="checkbox" name="${k}" ${v?'checked':''} style="width:auto"> ${l}</label>`
+:`<label>${l}<input name="${k}" type="${t||'text'}" value="${e(v)}" ${k=='title'||k=='name'||k=='code'?'required':''}></label>`}).join('')
++`<button class="btn">${edit?'Save changes':'Add '+c.label.toLowerCase()}</button> ${edit?'<button type="button" class="btn o" data-x="1">Cancel</button>':''}`;
+$('#list').innerHTML=rows.length?rows.map(x=>`<div class="card row"><div><b>${e(x.name||x.title)}</b><span class="mu">${e(x.code||x.amount)} ${x.active===0?'(hidden)':''}</span></div><div><button class="btn o" data-e="${x.id}">Edit</button> <button class="btn o" data-d="${x.id}">Delete</button></div></div>`).join(''):'<p class="mu">Nothing here yet. Add your first one above.</p>'}
+$('#form').onsubmit=async ev=>{ev.preventDefault();const c=T[tab],b={};
+c.f.forEach(([k,,t])=>{const el=ev.target[k];b[k]=t=='check'?+el.checked:t=='number'?+el.value||0:el.value.trim()});
+if(c.t)b.type=tab;
+try{await api((c.t||tab)+(edit?'/'+edit:''),edit?'PUT':'POST',b);edit=null;load()}catch(x){alert(x)}};
+document.addEventListener('click',async ev=>{const t=ev.target.closest('button');if(!t)return;const d=t.dataset;
+if(d.t){tab=d.t;edit=null;load()}
+else if(d.e){edit=d.e;draw();scrollTo(0,0)}
+else if(d.x){edit=null;draw()}
+else if(d.d&&confirm('Delete this? This cannot be undone.')){await api((T[tab].t||tab)+'/'+d.d,'DELETE');load()}});
+$('#lf').onsubmit=async ev=>{ev.preventDefault();$('#err').textContent='';try{await api('login','POST',{password:$('#pw').value});$('#pw').value='';show(1);load()}catch(x){$('#err').textContent=x||'Could not log in'}};
+$('#out').onclick=async()=>{await api('logout','POST');show(0)};
+api('me').then(()=>{show(1);load()}).catch(()=>show(0));
+</script></body></html>
