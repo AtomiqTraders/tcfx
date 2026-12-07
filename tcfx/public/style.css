@@ -1,0 +1,11 @@
+:root{--paper:#f4f1ea;--ink:#141414;--mute:#86827a;--line:rgba(20,20,20,.1)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.5 Inter,system-ui,sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.w{max-width:720px;margin:auto;padding:0 20px}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;letter-spacing:-.03em;margin:0}.g{color:var(--ink)}.mu{color:var(--mute)}
+.btn{display:inline-block;background:var(--ink);color:#fff;border:1px solid var(--ink);padding:11px 22px;border-radius:30px;font:600 14px Inter,sans-serif;cursor:pointer}
+.btn.o{background:transparent;color:var(--ink);border-color:var(--line)}
+.card{background:#fbf9f4;border:1px solid var(--line);border-radius:16px;padding:18px}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:10px}
+input,select,textarea{width:100%;margin-top:4px;background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 12px;font:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}

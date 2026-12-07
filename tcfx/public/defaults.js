@@ -1,0 +1,3 @@
+const DEF={wm1:'Trader',wm2:'Capital FX',title:'Trader Capital FX | Trade. Grow. Conquer.',h1a:'One Room for',h1b:'Every',h1c:'Serious Trader.',sub:'Free analysis, prop firm codes, giveaways and P2P in one Discord.',cta:'View Collections',cta2:'Back to Orbit',
+discord:'https://discord.gg/QCcYuMHh9A',ig:'https://www.instagram.com/tradercapitalfx/',x:'https://x.com/TraderCapital_',yt:'',tt:'',tg:'',mail:'supporttradercapitalfx@gmail.com',
+legal:'Some codes are affiliate links; we may earn a commission at no cost to you. Not financial advice. Trading and crypto involve risk.',paper:'#f4f1ea',ink:'#141414',showCounter:'1',showJoin:'1',showLogo:'1',fill:'1',logoV:''};
