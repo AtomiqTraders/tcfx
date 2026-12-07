@@ -145,12 +145,17 @@ async function api(r, env, p) {
       return J((await q.all()).results);
     }
     const gs = async (k) => (db ? (await db.prepare('SELECT v FROM settings WHERE k=?').bind(k).first())?.v : null);
+    const getDiscordCfg = async () => ({
+      clientId: (await gs('discordClientId').catch(() => null)) || env.DISCORD_CLIENT_ID || '',
+      clientSecret: (await gs('discordSecret').catch(() => null)) || env.DISCORD_CLIENT_SECRET || '',
+      guildId: (await gs('discordGuildId').catch(() => null)) || env.DISCORD_GUILD_ID || ''
+    });
     const eff = async () => (await gs('pwhash').catch(() => null)) || (env.ADMIN_PASSWORD ? await sig(env, 'p' + env.ADMIN_PASSWORD) : null);
     if (p === 'settings' && m === 'GET') {
       if (!db) return J({});
       try {
         const o = {};
-        (await db.prepare("SELECT k,v FROM settings WHERE k NOT IN ('pwhash','logo')").all()).results.forEach((x) => { o[x.k] = x.k === 'paper' || x.k === 'ink' ? (safeColor(x.v) || x.v) : x.v; });
+        (await db.prepare("SELECT k,v FROM settings WHERE k NOT IN ('pwhash','logo','discordSecret','discordClientId','discordGuildId')").all()).results.forEach((x) => { o[x.k] = x.k === 'paper' || x.k === 'ink' ? (safeColor(x.v) || x.v) : x.v; });
         return J(o);
       } catch { return J({}); }
     }
@@ -164,13 +169,14 @@ async function api(r, env, p) {
 
     // ---- Discord User OAuth ----
     if (p === 'auth/discord' && m === 'GET') {
-      if (!env.DISCORD_CLIENT_ID || !env.DISCORD_CLIENT_SECRET || !hasSecret(env)) {
+      const dc = await getDiscordCfg();
+      if (!dc.clientId || !dc.clientSecret || !hasSecret(env)) {
         return Response.redirect(`${u.origin}/?auth=unconfigured`, 302);
       }
       const stHex = toHex(crypto.getRandomValues(new Uint8Array(16)));
       const stTok = await signToken(env, { s: stHex, exp: Date.now() + 600000 });
       const authUrl = new URL('https://discord.com/api/oauth2/authorize');
-      authUrl.searchParams.set('client_id', env.DISCORD_CLIENT_ID);
+      authUrl.searchParams.set('client_id', dc.clientId);
       authUrl.searchParams.set('redirect_uri', `${u.origin}/api/auth/callback`);
       authUrl.searchParams.set('response_type', 'code');
       authUrl.searchParams.set('scope', 'identify guilds');
@@ -181,15 +187,16 @@ async function api(r, env, p) {
       });
     }
     if (p === 'auth/callback' && m === 'GET') {
+      const dc = await getDiscordCfg();
       const code = u.searchParams.get('code'), stParam = u.searchParams.get('state');
       const stData = await verifyToken(env, parseCookie(r, 'tc_st'));
       const clearSt = stateCk('x', 0);
-      if (!code || !stParam || !stData || !timingSafeEq(stParam, stData.s) || !env.DISCORD_CLIENT_ID || !env.DISCORD_CLIENT_SECRET) {
+      if (!code || !stParam || !stData || !timingSafeEq(stParam, stData.s) || !dc.clientId || !dc.clientSecret) {
         return new Response(null, { status: 302, headers: { location: `${u.origin}/?auth=error`, 'set-cookie': clearSt } });
       }
       const body = new URLSearchParams({
-        client_id: env.DISCORD_CLIENT_ID,
-        client_secret: env.DISCORD_CLIENT_SECRET,
+        client_id: dc.clientId,
+        client_secret: dc.clientSecret,
         grant_type: 'authorization_code',
         code,
         redirect_uri: `${u.origin}/api/auth/callback`
@@ -209,11 +216,11 @@ async function api(r, env, p) {
         return new Response(null, { status: 302, headers: { location: `${u.origin}/?auth=error`, 'set-cookie': clearSt } });
       }
       let inServer = false;
-      if (env.DISCORD_GUILD_ID) {
+      if (dc.guildId) {
         const gs2 = await fetch('https://discord.com/api/users/@me/guilds', {
           headers: { authorization: `Bearer ${tokRes.access_token}` }
         }).then((x) => (x.ok ? x.json() : [])).catch(() => []);
-        inServer = Array.isArray(gs2) && gs2.some((g) => g.id === env.DISCORD_GUILD_ID);
+        inServer = Array.isArray(gs2) && gs2.some((g) => g.id === dc.guildId);
       }
       const avatarUrl = me.avatar
         ? `https://cdn.discordapp.com/avatars/${me.id}/${me.avatar}.png?size=128`
@@ -288,13 +295,34 @@ async function api(r, env, p) {
     if (p === 'settings' && m === 'PUT') {
       if (!isJsonReq(r)) return J({ error: 'JSON required' }, 415);
       const b = await r.json(), st = [];
+      const blocked = new Set(['pwhash', 'logo', 'discordSecret', 'discordClientId', 'discordGuildId']);
       for (const [k, v] of Object.entries(b)) {
-        if (/^[a-zA-Z0-9]{1,30}$/.test(k) && k !== 'pwhash' && k !== 'logo') {
+        if (/^[a-zA-Z0-9]{1,30}$/.test(k) && !blocked.has(k)) {
           st.push(db.prepare(UP).bind(k, String(v).slice(0, 2000)));
         }
       }
       if (st.length) await db.batch(st);
       return J({ ok: 1 });
+    }
+    if (p === 'discord' && m === 'GET') {
+      const dc = await getDiscordCfg();
+      return J({ clientId: dc.clientId, guildId: dc.guildId, hasSecret: Boolean(dc.clientSecret) });
+    }
+    if (p === 'discord' && m === 'PUT') {
+      if (!isJsonReq(r)) return J({ error: 'JSON required' }, 415);
+      const b = await r.json();
+      const cid = String(b.clientId || '').trim().slice(0, 100);
+      const gid = String(b.guildId || '').trim().slice(0, 100);
+      const csec = String(b.clientSecret || '').trim().slice(0, 300);
+      if (cid && !/^\d{10,30}$/.test(cid)) return J({ error: 'Discord Client ID should be a numeric snowflake' }, 400);
+      if (gid && !/^\d{10,30}$/.test(gid)) return J({ error: 'Discord Guild ID should be a numeric snowflake' }, 400);
+      const st = [
+        db.prepare(UP).bind('discordClientId', cid),
+        db.prepare(UP).bind('discordGuildId', gid)
+      ];
+      if (csec) st.push(db.prepare(UP).bind('discordSecret', csec));
+      await db.batch(st);
+      return J({ ok: 1, hasSecret: Boolean(csec || (await getDiscordCfg()).clientSecret) });
     }
     if (p === 'logo' && m === 'PUT') {
       if (!isJsonReq(r)) return J({ error: 'JSON required' }, 415);
