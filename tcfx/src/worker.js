@@ -14,17 +14,19 @@ async function api(r,env,p){
       return J({members:x.approximate_member_count,online:x.approximate_presence_count});
     }
     if(p==='firms'&&m==='GET'){
+      if(!db)return J([]);
       const all=u.searchParams.get('all')&&await authed(r,env);
       return J((await db.prepare(`SELECT * FROM firms ${all?'':'WHERE active=1'} ORDER BY sort,id`).all()).results);
     }
     if(p==='posts'&&m==='GET'){
+      if(!db)return J([]);
       const t=u.searchParams.get('type');
       const q=t?db.prepare('SELECT * FROM posts WHERE type=? ORDER BY date DESC,id DESC LIMIT 100').bind(t):db.prepare('SELECT * FROM posts ORDER BY date DESC,id DESC LIMIT 100');
       return J((await q.all()).results);
     }
-    const gs=async k=>(await db.prepare('SELECT v FROM settings WHERE k=?').bind(k).first())?.v;
+    const gs=async k=>db?(await db.prepare('SELECT v FROM settings WHERE k=?').bind(k).first())?.v:null;
     const eff=async()=>(await gs('pwhash').catch(()=>null))||(env.ADMIN_PASSWORD?await sig(env,'p'+env.ADMIN_PASSWORD):null);
-    if(p==='settings'&&m==='GET'){try{const o={};(await db.prepare("SELECT k,v FROM settings WHERE k NOT IN ('pwhash','logo')").all()).results.forEach(x=>o[x.k]=x.v);return J(o)}catch{return J({})}}
+    if(p==='settings'&&m==='GET'){if(!db)return J({});try{const o={};(await db.prepare("SELECT k,v FROM settings WHERE k NOT IN ('pwhash','logo')").all()).results.forEach(x=>o[x.k]=x.v);return J(o)}catch{return J({})}}
     if(p==='logo'&&m==='GET'){const d=await gs('logo').catch(()=>null),mm=d&&d.match(/^data:(image\/(?:png|jpeg|webp));base64,(.+)$/);if(!mm)return Response.redirect(u.origin+'/assets/logo.png',302);return new Response(Uint8Array.from(atob(mm[2]),c=>c.charCodeAt(0)),{headers:{'content-type':mm[1],'cache-control':'public,max-age=3600'}})}
     if(p==='login'&&m==='POST'){
       const b=await r.json();
