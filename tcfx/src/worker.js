@@ -8,6 +8,7 @@ const J = (d, s = 200, h = {}) => new Response(JSON.stringify(d), {
   headers: { 'content-type': 'application/json', 'cache-control': 'no-store', ...SEC_HEADERS, ...h }
 });
 const enc = new TextEncoder();
+const dec = new TextDecoder();
 const toHex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
 const fromHex = (hex) => {
   if (typeof hex !== 'string' || !/^[a-f0-9]+$/i.test(hex) || hex.length % 2) return null;
@@ -28,6 +29,28 @@ const sig = async (env, m) => {
   if (!hasSecret(env)) return null;
   const k = await crypto.subtle.importKey('raw', enc.encode(env.AUTH_SECRET), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   return toHex(await crypto.subtle.sign('HMAC', k, enc.encode(m)));
+};
+const aesKey = async (env) => {
+  const hash = await crypto.subtle.digest('SHA-256', enc.encode('aes-gcm:' + env.AUTH_SECRET));
+  return crypto.subtle.importKey('raw', hash, { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
+};
+const encryptSecret = async (env, plain) => {
+  if (!hasSecret(env) || !plain) return '';
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await aesKey(env), enc.encode(plain));
+  return `enc:${toHex(iv)}:${toHex(ct)}`;
+};
+const decryptSecret = async (env, val) => {
+  if (!val) return '';
+  if (!String(val).startsWith('enc:')) return String(val);
+  if (!hasSecret(env)) return '';
+  try {
+    const [, ivHex, ctHex] = String(val).split(':');
+    const iv = fromHex(ivHex), ct = fromHex(ctHex);
+    if (!iv || !ct) return '';
+    const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, await aesKey(env), ct);
+    return dec.decode(pt);
+  } catch { return ''; }
 };
 const pbkdf2Hash = async (password, saltHex, iterations = 100000) => {
   const salt = saltHex ? fromHex(saltHex) : crypto.getRandomValues(new Uint8Array(16));
@@ -70,13 +93,6 @@ const verifyToken = async (env, raw) => {
     return data;
   } catch { return null; }
 };
-const authed = async (r, env) => {
-  const raw = parseCookie(r, 'tc');
-  const m = raw && raw.match(/^(\d+)\.([a-f0-9]+)$/);
-  if (!m || +m[1] <= Date.now()) return false;
-  const expected = await sig(env, m[1]);
-  return !!expected && timingSafeEq(m[2], expected);
-};
 const sameOrigin = (r, u) => {
   const org = r.headers.get('origin');
   if (org) return org === u.origin;
@@ -87,8 +103,11 @@ const isJsonReq = (r) => (r.headers.get('content-type') || '').toLowerCase().inc
 const safeHttp = (v) => {
   if (!v) return '';
   const s = String(v).trim();
-  if (!/^https?:\/\/[^\s"'<>]+$/i.test(s)) throw new Error('Invalid URL');
-  return s.slice(0, 500);
+  const parsed = new URL(s);
+  if ((parsed.protocol !== 'https:' && parsed.protocol !== 'http:') || parsed.username || parsed.password) {
+    throw new Error('Invalid URL');
+  }
+  return parsed.toString().slice(0, 500);
 };
 const safeColor = (v) => (!v ? '' : /^#[0-9a-fA-F]{6}$/.test(String(v).trim()) ? String(v).trim() : '');
 const F = {
@@ -128,14 +147,41 @@ async function recordFail(db, r, clear = false) {
 
 async function api(r, env, p) {
   const m = r.method, db = env.DB, u = new URL(r.url);
+  if (m === 'HEAD') return new Response(null, { status: 405, headers: { ...SEC_HEADERS, allow: 'GET, POST, PUT, DELETE' } });
   try {
+    const gs = async (k) => (db ? (await db.prepare('SELECT v FROM settings WHERE k=?').bind(k).first())?.v : null);
+    const getSv = async () => (await gs('sv').catch(() => null)) || '1';
+    const authed = async () => {
+      const raw = parseCookie(r, 'tc');
+      const mt = raw && raw.match(/^(\d+)\.([a-zA-Z0-9_-]+)\.([a-f0-9]+)$/);
+      if (mt) {
+        if (+mt[1] <= Date.now()) return false;
+        const sv = await getSv();
+        if (!timingSafeEq(mt[2], sv)) return false;
+        const expected = await sig(env, `${mt[1]}.${mt[2]}`);
+        return !!expected && timingSafeEq(mt[3], expected);
+      }
+      // Backward compat for legacy 2-part cookie only while sv === '1'
+      const legacy = raw && raw.match(/^(\d+)\.([a-f0-9]+)$/);
+      if (!legacy || +legacy[1] <= Date.now()) return false;
+      if ((await getSv()) !== '1') return false;
+      const expected = await sig(env, legacy[1]);
+      return !!expected && timingSafeEq(legacy[2], expected);
+    };
+    const issueAdminCookie = async () => {
+      const exp = Date.now() + 6048e5;
+      const sv = await getSv();
+      const mac = await sig(env, `${exp}.${sv}`);
+      return ck(`${exp}.${sv}.${mac}`) + '; Max-Age=604800';
+    };
+
     if (p === 'stats' && m === 'GET') {
       const x = await fetch('https://discord.com/api/v9/invites/QCcYuMHh9A?with_counts=true', { cf: { cacheTtl: 600 } }).then((a) => a.json());
       return J({ members: x.approximate_member_count, online: x.approximate_presence_count });
     }
     if (p === 'firms' && m === 'GET') {
       if (!db) return J([]);
-      const all = u.searchParams.get('all') && await authed(r, env);
+      const all = u.searchParams.get('all') && await authed();
       return J((await db.prepare(`SELECT * FROM firms ${all ? '' : 'WHERE active=1'} ORDER BY sort,id`).all()).results);
     }
     if (p === 'posts' && m === 'GET') {
@@ -144,18 +190,18 @@ async function api(r, env, p) {
       const q = t ? db.prepare('SELECT * FROM posts WHERE type=? ORDER BY date DESC,id DESC LIMIT 100').bind(t) : db.prepare('SELECT * FROM posts ORDER BY date DESC,id DESC LIMIT 100');
       return J((await q.all()).results);
     }
-    const gs = async (k) => (db ? (await db.prepare('SELECT v FROM settings WHERE k=?').bind(k).first())?.v : null);
     const getDiscordCfg = async () => ({
       clientId: (await gs('discordClientId').catch(() => null)) || env.DISCORD_CLIENT_ID || '',
-      clientSecret: (await gs('discordSecret').catch(() => null)) || env.DISCORD_CLIENT_SECRET || '',
+      clientSecret: (await decryptSecret(env, await gs('discordSecret').catch(() => null))) || env.DISCORD_CLIENT_SECRET || '',
       guildId: (await gs('discordGuildId').catch(() => null)) || env.DISCORD_GUILD_ID || ''
     });
     const eff = async () => (await gs('pwhash').catch(() => null)) || (env.ADMIN_PASSWORD ? await sig(env, 'p' + env.ADMIN_PASSWORD) : null);
+
     if (p === 'settings' && m === 'GET') {
       if (!db) return J({});
       try {
         const o = {};
-        (await db.prepare("SELECT k,v FROM settings WHERE k NOT IN ('pwhash','logo','discordSecret','discordClientId','discordGuildId')").all()).results.forEach((x) => { o[x.k] = x.k === 'paper' || x.k === 'ink' ? (safeColor(x.v) || x.v) : x.v; });
+        (await db.prepare("SELECT k,v FROM settings WHERE k NOT IN ('pwhash','logo','sv','discordSecret','discordClientId','discordGuildId')").all()).results.forEach((x) => { o[x.k] = x.k === 'paper' || x.k === 'ink' ? (safeColor(x.v) || x.v) : x.v; });
         return J(o);
       } catch { return J({}); }
     }
@@ -212,7 +258,7 @@ async function api(r, env, p) {
       const me = await fetch('https://discord.com/api/users/@me', {
         headers: { authorization: `Bearer ${tokRes.access_token}` }
       }).then((x) => x.json()).catch(() => null);
-      if (!me || !me.id) {
+      if (!me || !/^\d{10,30}$/.test(String(me.id || ''))) {
         return new Response(null, { status: 302, headers: { location: `${u.origin}/?auth=error`, 'set-cookie': clearSt } });
       }
       let inServer = false;
@@ -222,8 +268,9 @@ async function api(r, env, p) {
         }).then((x) => (x.ok ? x.json() : [])).catch(() => []);
         inServer = Array.isArray(gs2) && gs2.some((g) => g.id === dc.guildId);
       }
-      const avatarUrl = me.avatar
-        ? `https://cdn.discordapp.com/avatars/${me.id}/${me.avatar}.png?size=128`
+      const avHash = me.avatar && /^[a-zA-Z0-9_-]+$/.test(me.avatar) ? me.avatar : '';
+      const avatarUrl = avHash
+        ? `https://cdn.discordapp.com/avatars/${me.id}/${avHash}.png?size=128`
         : `https://cdn.discordapp.com/embed/avatars/${Number(BigInt(me.id) >> 22n) % 6}.png`;
       const name = String(me.global_name || me.username || 'Trader').slice(0, 64);
       const username = String(me.username || '').slice(0, 64);
@@ -283,19 +330,18 @@ async function api(r, env, p) {
         return J({ error: 'Wrong password' }, 401);
       }
       await recordFail(db, r, true);
-      const e = Date.now() + 6048e5;
-      return J({ ok: 1 }, 200, { 'set-cookie': ck(e + '.' + await sig(env, '' + e)) + '; Max-Age=604800' });
+      return J({ ok: 1 }, 200, { 'set-cookie': await issueAdminCookie() });
     }
     if (p === 'logout' && m === 'POST') return J({ ok: 1 }, 200, { 'set-cookie': ck('x') + '; Max-Age=0' });
 
-    if (!await authed(r, env)) return J({ error: 'Not logged in' }, 401);
-    if (p === 'me') return J({ ok: 1 });
+    if (!await authed()) return J({ error: 'Not logged in' }, 401);
+    if (p === 'me' && m === 'GET') return J({ ok: 1 });
     if (!db) return J({ error: 'Database not configured' }, 503);
 
     if (p === 'settings' && m === 'PUT') {
       if (!isJsonReq(r)) return J({ error: 'JSON required' }, 415);
       const b = await r.json(), st = [];
-      const blocked = new Set(['pwhash', 'logo', 'discordSecret', 'discordClientId', 'discordGuildId']);
+      const blocked = new Set(['pwhash', 'logo', 'sv', 'discordSecret', 'discordClientId', 'discordGuildId']);
       for (const [k, v] of Object.entries(b)) {
         if (/^[a-zA-Z0-9]{1,30}$/.test(k) && !blocked.has(k)) {
           st.push(db.prepare(UP).bind(k, String(v).slice(0, 2000)));
@@ -320,7 +366,7 @@ async function api(r, env, p) {
         db.prepare(UP).bind('discordClientId', cid),
         db.prepare(UP).bind('discordGuildId', gid)
       ];
-      if (csec) st.push(db.prepare(UP).bind('discordSecret', csec));
+      if (csec) st.push(db.prepare(UP).bind('discordSecret', await encryptSecret(env, csec)));
       await db.batch(st);
       return J({ ok: 1, hasSecret: Boolean(csec || (await getDiscordCfg()).clientSecret) });
     }
@@ -339,8 +385,12 @@ async function api(r, env, p) {
       const b = await r.json(), h = await eff();
       if (!await verifyPassword(env, b.current, h)) return J({ error: 'Current password is wrong' }, 401);
       if (String(b.next || '').length < 10) return J({ error: 'Use at least 10 characters' }, 400);
-      await db.prepare(UP).bind('pwhash', await pbkdf2Hash(b.next)).run();
-      return J({ ok: 1 });
+      const newSv = toHex(crypto.getRandomValues(new Uint8Array(8)));
+      await db.batch([
+        db.prepare(UP).bind('pwhash', await pbkdf2Hash(b.next)),
+        db.prepare(UP).bind('sv', newSv)
+      ]);
+      return J({ ok: 1 }, 200, { 'set-cookie': await issueAdminCookie() });
     }
 
     const [t, id] = p.split('/'), f = F[t];
@@ -352,7 +402,14 @@ async function api(r, env, p) {
       const v = f.map((k) => {
         if (k === 'url' || k === 'image') return safeHttp(b[k]);
         if (k === 'color') return safeColor(b[k]);
-        return b[k] ?? null;
+        if (k === 'sort') return parseInt(b[k], 10) || 0;
+        if (k === 'active') return b[k] ? 1 : 0;
+        if (k === 'type') {
+          const tp = String(b[k] || '').trim();
+          if (!['payout', 'trade', 'perk'].includes(tp)) throw new Error('Invalid post type');
+          return tp;
+        }
+        return b[k] != null ? String(b[k]).slice(0, k === 'detail' ? 4000 : 300) : null;
       });
       if (m === 'POST') { await db.prepare(`INSERT INTO ${t}(${f}) VALUES(${f.map(() => '?')})`).bind(...v).run(); return J({ ok: 1 }); }
       if (m === 'PUT' && id) { await db.prepare(`UPDATE ${t} SET ${f.map((k) => k + '=?')} WHERE id=?`).bind(...v, Number(id)).run(); return J({ ok: 1 }); }
