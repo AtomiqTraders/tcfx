@@ -6,7 +6,7 @@
 <div class="w">
 <div id="login" hidden class="card"><h2>Admin login</h2><form id="lf"><label>Password<input type="password" id="pw" autocomplete="current-password" required></label><p id="err"></p><button class="btn">Log in</button></form></div>
 <div id="app" hidden>
-<div class="row"><h2>Dashboard</h2><div><a class="btn o" href="/" target="_blank">View site</a> <button class="btn o" id="out">Log out</button></div></div>
+<div class="row"><h2>Dashboard</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn o" id="thb" type="button">Theme</button> <a class="btn o" href="/" target="_blank">View site</a> <button class="btn o" id="out">Log out</button></div></div>
 <div id="tabs" class="bar"></div><p id="msg"></p>
 <form id="form" class="card"></form>
 <form id="pwf" class="card" hidden style="margin-top:14px"><h3 class="s" style="margin-top:0">Change admin password</h3><label>Current password<input type="password" name="cur" autocomplete="current-password" required></label><label>New password (10+ characters)<input type="password" name="nw" autocomplete="new-password" minlength="10" required></label><button class="btn">Change password</button></form>
@@ -28,6 +28,9 @@ const SF=[['Brand',[['wm1','Wordmark line 1'],['wm2','Wordmark line 2 (blank to 
 let tab='firms',edit=null,rows=[];
 const $=s=>document.querySelector(s),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const show=v=>{$('#login').hidden=v;$('#app').hidden=!v},say=(m,bad)=>{$('#msg').style.color=bad?'#c2362b':'#1f8a4c';$('#msg').textContent=m;clearTimeout(say.t);say.t=setTimeout(()=>$('#msg').textContent='',3500)};
+let theme='dark';try{theme=localStorage.getItem('tcfx_theme')||'dark'}catch{}
+function applyTheme(t){theme=t==='day'?'day':'dark';document.body.classList.toggle('dark',theme==='dark');try{localStorage.setItem('tcfx_theme',theme)}catch{}const b=$('#thb');if(b)b.textContent=theme==='dark'?'Day Mode':'Dark Mode'}
+applyTheme(theme);if($('#thb'))$('#thb').onclick=()=>applyTheme(theme==='dark'?'day':'dark');
 const api=(p,m='GET',b)=>fetch('/api/'+p,{method:m,body:b&&JSON.stringify(b)}).then(async r=>{const d=await r.json().catch(()=>({}));if(r.status===401&&p!=='login'&&p!=='password'){show(0);throw d.error}if(!r.ok)throw d.error||'Something went wrong';return d});
 async function load(){$('#msg').textContent='';if(tab==='settings')return drawSettings();const c=T[tab];rows=await api(c.t?'posts?type='+tab:'firms?all=1');draw()}
 function tabs(){$('#tabs').innerHTML=Object.keys(T).map(k=>`<button class="btn ${k==tab?'':'o'}" data-t="${k}">${T[k].label}</button>`).join('');$('#pwf').hidden=tab!=='settings'}
