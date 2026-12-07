@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
   <title>Trader Capital FX | Trade. Grow. Conquer.</title>
   <meta name="description" content="Free analysis, prop firm discount codes, giveaways and trusted Crypto-to-INR P2P. Join the Trader Capital FX Discord.">
   <meta property="og:title" content="Trader Capital FX — Trade. Grow. Conquer.">
@@ -12,7 +13,7 @@
   <link id="fav" rel="icon" href="/assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
       --day-paper: #f4f1ea;
@@ -20,23 +21,19 @@
       --paper: var(--day-paper);
       --ink: var(--day-ink);
       --mute: #86827a;
-      --mute-2: #a5a096;
-      --surface: #fbf9f4;
-      --surface-2: #efeae0;
       --line: rgba(20, 20, 20, .11);
-      --line-strong: rgba(20, 20, 20, .2);
-      --blue: #141414;
-      --blue-bright: #141414;
-      --blue-soft: rgba(20, 20, 20, .06);
+      --line-strong: rgba(20, 20, 20, .22);
+      --accent: #141414;
+      --accent-soft: rgba(20, 20, 20, .06);
       --ok: #1f8a4c;
-      --ok-soft: rgba(31, 138, 76, .12);
-      --danger: #c2362b;
+      --sheet: #fbf8f1;
+      --sheet-ink: #141414;
       --spring: cubic-bezier(.34, 1.56, .64, 1);
       --out: cubic-bezier(.16, 1, .3, 1);
       --font-title: "Inter Tight", Inter, system-ui, sans-serif;
       --font-sans: "Inter", system-ui, sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-      --container: 1180px;
+      --container: 1140px;
     }
 
     * { box-sizing: border-box; }
@@ -71,21 +68,17 @@
       --paper: #06080b;
       --ink: #eef3fb;
       --mute: #8a99ad;
-      --mute-2: #5d6c80;
-      --surface: #0c111a;
-      --surface-2: #111926;
       --line: rgba(214, 228, 250, .11);
-      --line-strong: rgba(214, 228, 250, .22);
-      --blue: #2b7bff;
-      --blue-bright: #73adff;
-      --blue-soft: rgba(43, 123, 255, .14);
+      --line-strong: rgba(214, 228, 250, .24);
+      --accent: #2b7bff;
+      --accent-soft: rgba(43, 123, 255, .14);
       --ok: #2ee59d;
-      --ok-soft: rgba(46, 229, 157, .12);
-      --danger: #ff6b6b;
+      --sheet: #0e141f;
+      --sheet-ink: #eef3fb;
       color-scheme: dark;
       background:
-        radial-gradient(ellipse 70% 50% at 50% 14%, rgba(43, 123, 255, .11), transparent 68%),
-        repeating-linear-gradient(90deg, rgba(214, 228, 250, .02) 0 1px, transparent 1px 120px),
+        radial-gradient(ellipse 70% 45% at 50% 10%, rgba(43, 123, 255, .1), transparent 68%),
+        repeating-linear-gradient(90deg, rgba(214, 228, 250, .018) 0 1px, transparent 1px 120px),
         #06080b;
     }
 
@@ -99,9 +92,9 @@
     button, input { font: inherit; color: inherit; }
     img { display: block; max-width: 100%; }
     h1, h2, h3, h4, p { margin: 0; }
-    :focus-visible { outline: 2px solid var(--blue-bright); outline-offset: 2px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-    .w { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 24px; }
+    .w { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 28px; }
 
     /* ============================================================
        HERO 100SVH 3D BOOK ORBIT
@@ -114,28 +107,11 @@
       overflow: hidden;
     }
 
-    #hero-wrap::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 84px;
-      pointer-events: none;
-      z-index: 5;
-      background: linear-gradient(180deg, transparent, var(--paper));
-    }
-
-    body.dark #hero-wrap::after {
-      background: linear-gradient(180deg, transparent, #06080b);
-    }
-
     body.fc #hero-wrap {
       position: fixed;
       inset: 0;
       z-index: 60;
     }
-    body.fc #hero-wrap::after { display: none; }
 
     #stage {
       position: absolute;
@@ -281,7 +257,7 @@
     }
     #hero > * { pointer-events: auto; }
     #hero h1 { margin: 0; font: 500 clamp(40px, 5.6vw, 92px)/1.02 var(--font-title); letter-spacing: -.045em; }
-    h1 .ln, .sec-title .ln { display: block; overflow: hidden; padding-bottom: .06em; }
+    h1 .ln, .ed-h .ln { display: block; overflow: hidden; padding-bottom: .06em; }
     h1 .ln > span { display: block; transform: translateY(105%); animation: up 1s var(--out) forwards; }
     h1 .ln:nth-child(2) > span { animation-delay: .12s; }
     @keyframes up { to { transform: none; } }
@@ -471,88 +447,52 @@
     #nx { left: calc(50% + 8px); bottom: 24px; }
 
     /* ============================================================
-       FLOATING GLASS NAV (SPRINGS IN ON SCROLL PAST HERO)
+       FLOATING GLASS PILL NAV (SPRINGS DOWN ON SCROLL)
        ============================================================ */
     .float-nav {
       position: fixed;
       top: 14px;
       left: 50%;
-      width: min(1120px, calc(100vw - 28px));
+      width: min(1100px, calc(100vw - 28px));
       z-index: 48;
       transform: translate(-50%, -140%);
       opacity: 0;
       pointer-events: none;
-      transition: transform .65s var(--spring), opacity .35s var(--out);
+      transition: transform .65s var(--spring), opacity .3s var(--out);
     }
-    .float-nav.vis {
-      transform: translate(-50%, 0);
-      opacity: 1;
-      pointer-events: auto;
-    }
-    body.fc .float-nav {
-      transform: translate(-50%, -140%);
-      opacity: 0;
-      pointer-events: none;
-    }
+    .float-nav.vis { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+    body.fc .float-nav { transform: translate(-50%, -140%); opacity: 0; pointer-events: none; }
+
     .desk-nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 56px;
-      padding: 0 10px 0 14px;
+      height: 52px;
+      padding: 0 8px 0 14px;
       border-radius: 999px;
-      border: 1px solid var(--line-strong);
-      background: rgba(251, 250, 246, .88);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow: 0 16px 40px -12px rgba(20, 16, 10, .2);
-      gap: 14px;
+      border: 1px solid var(--line);
+      background: rgba(251, 250, 246, .86);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 14px 36px -14px rgba(20, 16, 10, .2);
+      gap: 12px;
     }
-    .brand { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
-    .brand-mark { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line-strong); overflow: hidden; flex-shrink: 0; background: var(--surface); }
+    .brand { display: inline-flex; align-items: center; gap: 9px; min-width: 0; }
+    .brand-mark { width: 28px; height: 28px; border-radius: 50%; overflow: hidden; flex-shrink: 0; border: 1px solid var(--line); }
     .brand-mark img { width: 100%; height: 100%; object-fit: cover; }
-    .brand-name { font-family: var(--font-title); font-weight: 700; font-size: 15px; letter-spacing: -.02em; white-space: nowrap; }
+    .brand-name { font-family: var(--font-title); font-weight: 700; font-size: 14.5px; letter-spacing: -.03em; white-space: nowrap; }
 
-    .nav-links { display: flex; align-items: center; gap: 6px; }
-    .nav-links a {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--mute);
-      padding: 6px 12px;
-      border-radius: 999px;
-      white-space: nowrap;
-      transition: color .2s ease, background .2s ease;
-    }
-    .nav-links a:hover { color: var(--ink); background: var(--blue-soft); }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a { font-size: 13px; color: var(--mute); padding: 6px 11px; border-radius: 999px; white-space: nowrap; transition: color .2s ease; }
+    .nav-links a:hover { color: var(--ink); }
     .nav-actions { display: flex; align-items: center; gap: 6px; }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 999px;
-      border: 1px solid var(--ink);
-      background: var(--ink);
-      color: var(--paper);
-      font-weight: 600;
-      font-size: 13.5px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: transform .25s var(--spring), background .2s ease, border-color .2s ease;
-    }
-    .btn:hover { transform: translateY(-2px); }
-    .btn.o { background: transparent; border-color: var(--line-strong); color: var(--ink); }
-    .btn.o:hover { background: var(--blue-soft); }
-    .btn.sm { padding: 7px 14px; font-size: 12.5px; height: 36px; }
+    .nav-actions .pill { height: 36px; padding: 0 14px; font-size: 13px; }
 
     .menu-btn {
       display: none;
-      width: 36px;
-      height: 36px;
-      border-radius: 999px;
-      border: 1px solid var(--line-strong);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
       background: transparent;
       align-items: center;
       justify-content: center;
@@ -561,25 +501,23 @@
     .mobile-menu {
       display: none;
       margin-top: 8px;
-      border-radius: 20px;
-      border: 1px solid var(--line-strong);
-      background: rgba(251, 250, 246, .95);
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(251, 250, 246, .96);
       backdrop-filter: blur(18px);
       padding: 12px 18px 16px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, .2);
     }
     .mobile-menu.open { display: flex; flex-direction: column; gap: 8px; }
     .mobile-menu a.link { padding: 8px 0; border-bottom: 1px solid var(--line); font-weight: 500; }
 
     /* ============================================================
-       LIVE SESSION STRIP
+       SECOND HALF: FOLIO ROOM EDITORIAL CANVAS + PHYSICAL 3D ARTIFACTS
        ============================================================ */
     .ticker-bar {
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
-      background: transparent;
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--mute);
     }
     .ticker-inner {
@@ -587,415 +525,364 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      min-height: 44px;
+      min-height: 42px;
       overflow-x: auto;
       scrollbar-width: none;
     }
     .ticker-inner::-webkit-scrollbar { display: none; }
     .sessions { display: flex; align-items: center; gap: 20px; white-space: nowrap; }
     .sess { display: inline-flex; align-items: center; gap: 6px; }
-    .sess-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--mute-2); }
-    .sess.open .sess-dot { background: var(--ok); box-shadow: 0 0 8px rgba(46, 229, 157, .65); }
+    .sess-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--mute); opacity: .45; }
+    .sess.open .sess-dot { background: var(--ok); opacity: 1; box-shadow: 0 0 8px var(--ok); }
     .sess.open .sess-name { color: var(--ink); font-weight: 600; }
-    .sess-state { color: var(--mute-2); font-size: 10.5px; }
-    .sess.open .sess-state { color: var(--ok); }
+    .sess-state { opacity: .6; }
+    .sess.open .sess-state { color: var(--ok); opacity: 1; }
     .ticker-right { display: flex; align-items: center; gap: 16px; white-space: nowrap; }
     .live-pill { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); }
-    .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); position: relative; }
-    .pulse::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 1px solid var(--ok); animation: ping 2s cubic-bezier(0, 0, .2, 1) infinite; }
-    @keyframes ping { 75%, 100% { transform: scale(2); opacity: 0; } }
+    .pulse { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
 
-    /* ============================================================
-       SHARED KINETIC 3D TILT, SPECULAR SHEEN & MASKED HEADINGS
-       ============================================================ */
-    .sec { padding: 88px 0; border-bottom: 1px solid var(--line); position: relative; }
-    .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 38px; flex-wrap: wrap; }
-    .sec-kicker { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--blue-bright); margin-bottom: 10px; }
-    .sec-title { font-family: var(--font-title); font-weight: 600; font-size: clamp(32px, 4.2vw, 56px); line-height: .98; letter-spacing: -.04em; }
-    .sec-title .ln > span { display: block; transform: translateY(108%); transition: transform .85s var(--out); }
-    .sec-title.in .ln > span { transform: none; }
-    .sec-title .ln:nth-child(2) > span { transition-delay: .09s; }
-    .sec-desc { max-width: 420px; font-size: 15px; color: var(--mute); }
+    /* Editorial Section Rhythm */
+    .ed-sec { padding: 108px 0; border-bottom: 1px solid var(--line); }
+    .ed-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; margin-bottom: 52px; flex-wrap: wrap; }
+    .ed-num { font-family: var(--font-mono); font-size: 11.5px; color: var(--mute); letter-spacing: .08em; margin-bottom: 12px; display: block; }
+    .ed-h { margin: 0; font: 500 clamp(34px, 4.6vw, 64px)/.98 var(--font-title); letter-spacing: -.045em; }
+    .ed-h .ln > span { display: block; transform: translateY(108%); transition: transform .85s var(--out); }
+    .ed-h.in .ln > span { transform: none; }
+    .ed-h .ln:nth-child(2) > span { transition-delay: .09s; }
+    .ed-sub { max-width: 390px; color: var(--mute); font-size: 15.5px; line-height: 1.55; }
 
-    /* 3D Tiltable Physical Surface */
-    .t3d-wrap { perspective: 1100px; }
-    .t3d {
-      position: relative;
-      transform-style: preserve-3d;
-      transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(var(--tz, 0px));
-      transition: transform .45s var(--out), border-color .25s ease, box-shadow .35s var(--out);
-      will-change: transform;
-      overflow: hidden;
-    }
-    .t3d::after {
-      content: "";
-      position: absolute;
-      inset: -25%;
-      pointer-events: none;
-      z-index: 4;
-      background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, .26) 49%, transparent 64%);
-      mix-blend-mode: soft-light;
-      transform: translateX(var(--gx, -40%));
-      transition: transform .45s var(--out), opacity .3s ease;
-      opacity: var(--sh-op, 0);
+    /* Scroll-driven subtle rise (Modern Web Guidance progressive enhancement) */
+    @media (prefers-reduced-motion: no-preference) {
+      @supports ((animation-timeline: view()) and (animation-range: entry)) {
+        @keyframes folio-rise {
+          entry 0% { opacity: .15; transform: translateY(34px) scale(.97); }
+          entry 100% { opacity: 1; transform: none; }
+        }
+        .folio-enter {
+          animation: folio-rise auto linear both;
+          animation-timeline: view();
+          animation-range: entry 0% entry 85%;
+        }
+      }
     }
 
-    /* Staggered spring reveal */
-    .reveal { opacity: 0; transform: translateY(24px) scale(.97); transition: opacity .7s var(--out), transform .75s var(--spring); }
-    .reveal.in { opacity: 1; transform: none; }
-
-    /* ============================================================
-       SECTION 01: INTERACTIVE DESK DECK & MORPHING TERMINAL
-       ============================================================ */
-    .desk-stage {
+    /* Section I: Hairline Index + Floating 3D Folio Sheet */
+    .room-split {
       display: grid;
-      grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
-      gap: 28px;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+      gap: 56px;
       align-items: center;
     }
 
-    /* Left: Morphing 3D Chart Terminal */
-    .terminal {
-      background: var(--surface);
-      border: 1px solid var(--line-strong);
-      border-radius: 20px;
-      box-shadow: 0 24px 60px -24px rgba(0, 0, 0, .45);
+    .ed-index { border-top: 1px solid var(--line); }
+    .ed-row {
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      padding: 22px 4px;
+      display: grid;
+      grid-template-columns: 38px 1fr auto;
+      align-items: baseline;
+      gap: 16px;
+      text-align: left;
+      cursor: pointer;
+      transition: padding-left .35s var(--spring), border-color .25s ease;
     }
-    .term-head {
+    .ed-row:hover, .ed-row.on { padding-left: 12px; border-bottom-color: var(--ink); }
+    .ed-row-n { font-family: var(--font-mono); font-size: 12px; color: var(--mute); transition: color .2s ease; }
+    .ed-row.on .ed-row-n { color: var(--accent); font-weight: 600; }
+    .ed-row-t { font-family: var(--font-title); font-size: clamp(21px, 2.2vw, 28px); font-weight: 500; letter-spacing: -.03em; }
+    .ed-row-d { display: block; font-size: 14px; color: var(--mute); margin-top: 4px; font-weight: 400; letter-spacing: 0; }
+    .ed-row-tag { font-family: var(--font-mono); font-size: 11px; color: var(--mute); white-space: nowrap; }
+    .ed-row.on .ed-row-tag { color: var(--ink); }
+
+    /* Physical 3D Folio Sheet */
+    .sheet-stage {
+      perspective: 1400px;
+      display: flex;
+      justify-content: center;
+      padding: 12px 0;
+    }
+    .folio-sheet {
+      position: relative;
+      width: min(410px, 100%);
+      min-height: 430px;
+      background: var(--sheet);
+      color: var(--sheet-ink);
+      border-radius: 2px 8px 8px 2px;
+      padding: 34px 32px 28px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform-style: preserve-3d;
+      transform: rotateX(var(--rx, 1.5deg)) rotateY(var(--ry, -4deg)) rotateZ(-1.2deg);
+      transition: transform .5s var(--out), box-shadow .4s ease;
+      box-shadow:
+        -12px 28px 50px -18px rgba(0, 0, 0, .34),
+        inset 16px 0 26px -14px rgba(0, 0, 0, .24),
+        inset 0 0 0 1px var(--line);
+      overflow: hidden;
+    }
+    .folio-sheet::before {
+      content: "";
+      position: absolute;
+      left: 3.4%;
+      top: 0;
+      bottom: 0;
+      width: 1.4%;
+      background: linear-gradient(90deg, rgba(0, 0, 0, .18), rgba(255, 255, 255, .18), transparent);
+      pointer-events: none;
+    }
+    .folio-sheet::after {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      pointer-events: none;
+      background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, .28) 49%, transparent 64%);
+      mix-blend-mode: soft-light;
+      transform: translateX(var(--gx, -25%));
+      transition: transform .45s var(--out);
+    }
+    .folio-sheet.flip { transform: rotateY(-14deg) rotateZ(-2deg) scale(.97); }
+    .sh-k { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+    .sh-h { font-family: var(--font-title); font-weight: 600; font-size: 32px; line-height: 1.02; letter-spacing: -.035em; margin-top: 12px; }
+    .sh-p { font-size: 15px; line-height: 1.6; color: var(--mute); margin-top: 14px; }
+    .sh-list { margin: 22px 0 auto; border-top: 1px solid var(--line); padding-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .sh-li { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+    .sh-li span { color: var(--mute); }
+    .sh-li b { font-weight: 600; text-align: right; }
+    .sh-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 18px; }
+    .sh-foot .cta { height: 40px; padding: 0 18px; font-size: 13.5px; }
+
+    /* Section II: Tactile 3D Book-Slabs for Prop Codes (No SaaS Cards!) */
+    .vault-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 13px 16px;
-      border-bottom: 1px solid var(--line);
+      gap: 20px;
       flex-wrap: wrap;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+      margin-bottom: 44px;
     }
-    .slide-tabs {
-      position: relative;
-      display: inline-flex;
+
+    .tablist-row {
+      display: flex;
       align-items: center;
-      gap: 2px;
-      padding: 3px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      border: 1px solid var(--line);
+      gap: 18px;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
-    .slide-ind {
-      position: absolute;
-      top: 3px;
-      bottom: 3px;
-      left: 3px;
-      border-radius: 999px;
-      background: var(--ink);
-      transition: transform .42s var(--spring), width .42s var(--spring);
-      z-index: 0;
-    }
-    body.dark .slide-ind { background: var(--blue); }
-    .slide-tabs button {
+    .tablist-row::-webkit-scrollbar { display: none; }
+    .t-tab {
       position: relative;
-      z-index: 1;
+      flex: none;
       border: 0;
       background: transparent;
-      color: var(--mute);
+      padding: 6px 2px 10px;
       font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 5px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: color .25s ease;
-      white-space: nowrap;
-    }
-    .slide-tabs button.active { color: var(--paper); }
-    body.dark .slide-tabs button.active { color: #fff; }
-
-    .term-price { display: flex; align-items: baseline; gap: 10px; font-family: var(--font-mono); }
-    .term-price strong { font-size: 17px; }
-    .term-delta { font-size: 12px; font-weight: 600; color: var(--ok); }
-    .term-delta.down { color: var(--danger); }
-    .term-canvas-wrap { position: relative; height: 255px; width: 100%; cursor: crosshair; }
-    #desk-canvas { width: 100%; height: 100%; display: block; }
-    .term-hud {
-      position: absolute;
-      top: 10px;
-      left: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--mute);
-      pointer-events: none;
-    }
-    .term-hud b { color: var(--ink); font-weight: 600; }
-    .term-foot { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
-    .term-stat { padding: 12px 16px; border-right: 1px solid var(--line); }
-    .term-stat:last-child { border-right: 0; }
-    .term-stat-k { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--mute); }
-    .term-stat-v { font-family: var(--font-mono); font-size: 12.5px; font-weight: 600; margin-top: 3px; }
-
-    /* Right: Interactive 3D Stacked Desk Deck */
-    .deck-col { display: flex; flex-direction: column; gap: 16px; }
-    .deck-nav-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-    .dk-pill {
-      height: 32px;
-      padding: 0 13px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--surface);
       font-size: 12.5px;
-      font-weight: 500;
       color: var(--mute);
       cursor: pointer;
-      transition: all .3s var(--spring);
+      transition: color .2s ease;
     }
-    .dk-pill:hover { border-color: var(--line-strong); color: var(--ink); }
-    .dk-pill.on { background: var(--ink); color: var(--paper); border-color: var(--ink); transform: scale(1.03); }
-    body.dark .dk-pill.on { background: var(--blue); color: #fff; border-color: var(--blue); }
-
-    .deck-stage {
-      position: relative;
-      height: 326px;
-      perspective: 1400px;
-      touch-action: pan-y;
-    }
-    .dcard {
+    .t-tab:hover { color: var(--ink); }
+    .t-tab[aria-selected="true"] { color: var(--ink); font-weight: 600; }
+    .t-tab[aria-selected="true"]::after {
+      content: "";
       position: absolute;
-      inset: 0;
-      border-radius: 20px;
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
-      padding: 26px;
+      inset: auto 0 0;
+      border-block-end: 2px solid var(--accent);
+    }
+
+    .ul-search {
+      border: 0;
+      border-bottom: 1px solid var(--line-strong);
+      background: transparent;
+      padding: 6px 2px;
+      width: 240px;
+      max-width: 100%;
+      font-size: 14px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color .2s ease;
+    }
+    .ul-search:focus { border-bottom-color: var(--accent); }
+    .ul-search::placeholder { color: var(--mute); }
+
+    .passes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 42px 32px;
+    }
+    .pass-wrap {
+      perspective: 1100px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .pass-book {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1.24;
+      border-radius: 2px 7px 7px 2px;
+      padding: 20px 20px 20px 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      cursor: grab;
+      cursor: pointer;
+      border: 0;
+      text-align: left;
       transform-style: preserve-3d;
-      transition: transform .65s var(--spring), opacity .45s var(--out), box-shadow .4s ease;
-      box-shadow: 0 22px 50px -22px rgba(0, 0, 0, .45);
-      user-select: none;
+      transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, -4deg)) rotateZ(var(--rz, -1.5deg)) translateZ(var(--tz, 0px));
+      transition: transform .45s var(--spring), box-shadow .4s ease;
+      box-shadow:
+        -8px 20px 34px -14px rgba(0, 0, 0, .42),
+        inset 0 0 0 1px rgba(255, 255, 255, .12);
       overflow: hidden;
     }
-    .dcard:active { cursor: grabbing; }
-    .dcard::after {
+    .pass-book::before {
+      content: "";
+      position: absolute;
+      left: 3.2%;
+      top: 0;
+      bottom: 0;
+      width: 1.8%;
+      background: linear-gradient(90deg, rgba(0, 0, 0, .24), rgba(255, 255, 255, .16), transparent);
+      z-index: 2;
+    }
+    .pass-book::after {
       content: "";
       position: absolute;
       inset: -25%;
       pointer-events: none;
-      background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, .24) 49%, transparent 64%);
+      z-index: 3;
+      background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, .45) 49%, transparent 64%);
       mix-blend-mode: soft-light;
-      transform: translateX(var(--gx, -40%));
+      transform: translateX(var(--gx, -30%));
       transition: transform .4s var(--out);
     }
-    .dcard-stripe {
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 5px;
-      background: var(--blue);
-    }
-    .cell-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-left: 8px; }
-    .cell-idx { font-family: var(--font-mono); font-size: 11px; color: var(--blue-bright); letter-spacing: .12em; }
-    .cell-tag { font-family: var(--font-mono); font-size: 11px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--mute); }
-    .dcard-body { padding-left: 8px; }
-    .dcard-body h3 { font-family: var(--font-title); font-size: 26px; font-weight: 600; letter-spacing: -.03em; line-height: 1.08; }
-    .dcard-body p { font-size: 14.5px; color: var(--mute); line-height: 1.58; margin-top: 10px; }
-    .dcard-foot { padding-left: 8px; border-top: 1px solid var(--line); padding-top: 13px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12.5px; color: var(--mute); }
-    .dcard-foot b { color: var(--ink); font-weight: 600; }
-
-    .deck-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .deck-arrows { display: flex; gap: 8px; }
-    .deck-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform .25s var(--spring), border-color .2s ease;
-    }
-    .deck-btn:hover { transform: scale(1.08); border-color: var(--blue-bright); }
-    .deck-hint { font-family: var(--font-mono); font-size: 11px; color: var(--mute); }
-
-    /* Interactive P2P Spring Rail */
-    .p2p-rail-card {
-      margin-top: 32px;
-      border-radius: 20px;
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
-      padding: 26px 28px;
-    }
-    .p2p-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
-    .p2p-head h3 { font-family: var(--font-title); font-size: 22px; font-weight: 600; letter-spacing: -.025em; }
-    .p2p-track {
+    .pass-top { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 8px; width: 100%; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; opacity: .82; }
+    .pass-mid { position: relative; z-index: 1; margin-top: auto; }
+    .pass-mid h3 { font-family: var(--font-title); font-weight: 700; font-size: 25px; line-height: .98; letter-spacing: -.035em; text-transform: uppercase; }
+    .pass-mid p { font-size: 13px; opacity: .8; margin-top: 6px; }
+    .pass-code {
       position: relative;
-      height: 3px;
-      background: var(--line);
-      border-radius: 99px;
-      margin: 0 12px 20px;
-    }
-    .p2p-fill {
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 33.33%;
-      border-radius: 99px;
-      background: var(--ok);
-      transition: width .55s var(--spring);
-    }
-    .p2p-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    .p2p-step {
-      text-align: left;
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 15px 16px;
-      cursor: pointer;
-      transition: transform .35s var(--spring), border-color .2s ease, background .2s ease;
-    }
-    .p2p-step:hover, .p2p-step.on { transform: translateY(-4px); border-color: var(--ok); }
-    .p2p-step span { display: block; font-family: var(--font-mono); font-size: 10.5px; color: var(--ok); margin-bottom: 5px; letter-spacing: .08em; }
-    .p2p-step strong { display: block; font-family: var(--font-title); font-size: 15.5px; font-weight: 600; }
-    .p2p-step small { display: block; color: var(--mute); font-size: 12.5px; margin-top: 4px; line-height: 1.45; }
-
-    /* ============================================================
-       SECTION 02: 3D PROP FIRM PASSES
-       ============================================================ */
-    .vault-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 26px; }
-    .search-box { width: 280px; max-width: 100%; }
-    .search-box input {
+      z-index: 1;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid currentColor;
+      border-top-color: color-mix(in srgb, currentColor 24%, transparent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       width: 100%;
-      height: 40px;
-      padding: 0 16px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      color: var(--ink);
+      font-family: var(--font-mono);
       font-size: 13.5px;
-      outline: none;
-      transition: border-color .2s ease, box-shadow .2s ease;
+      font-weight: 600;
     }
-    .search-box input:focus { border-color: var(--blue-bright); box-shadow: 0 0 0 3px var(--blue-soft); }
-
-    .firms-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-    .firm-card {
-      background: var(--surface);
-      border: 1px solid var(--line-strong);
-      border-radius: 18px;
-      padding: 22px 22px 20px 25px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-      box-shadow: 0 18px 40px -24px rgba(0, 0, 0, .4);
-    }
-    .firm-spine {
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 6px;
-      background: var(--pass-col, var(--blue));
-    }
-    .firm-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-    .firm-name { font-family: var(--font-title); font-size: 20px; font-weight: 600; letter-spacing: -.025em; }
-    .firm-disc { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--ok); background: var(--ok-soft); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
-    .firm-est { font-size: 13px; color: var(--mute); margin-top: 8px; }
-    .firm-est b { color: var(--ink); }
-
-    .code-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    .pass-meta {
+      margin-top: 12px;
       width: 100%;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1px dashed var(--line-strong);
-      background: var(--surface-2);
-      cursor: pointer;
-      transition: transform .25s var(--spring), border-color .18s ease;
-    }
-    .code-btn:hover { border-color: var(--blue-bright); transform: scale(1.015); }
-    .code-btn:active { transform: scale(.98); }
-    .code-val { font-family: var(--font-mono); font-size: 15px; font-weight: 700; letter-spacing: .04em; }
-    .code-hint { font-family: var(--font-mono); font-size: 11px; color: var(--blue-bright); text-transform: uppercase; }
-    .firm-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12.5px; color: var(--mute); }
-    .firm-link { font-weight: 600; color: var(--ink); }
-    .firm-link:hover { text-decoration: underline; }
-    .book-jump { background: none; border: 0; padding: 0; font-family: var(--font-mono); font-size: 11px; color: var(--blue-bright); cursor: pointer; }
-    .book-jump:hover { text-decoration: underline; }
-
-    /* ============================================================
-       SECTION 03: PAYOUTS & TRADES FOLIO
-       ============================================================ */
-    .posts-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-    .post-card {
-      background: var(--surface);
-      border: 1px solid var(--line-strong);
-      border-radius: 18px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      box-shadow: 0 18px 40px -24px rgba(0, 0, 0, .4);
-    }
-    .post-meta { display: flex; align-items: center; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; color: var(--mute); }
-    .post-kind { text-transform: uppercase; letter-spacing: .1em; color: var(--blue-bright); font-weight: 600; }
-    .post-amt { font-family: var(--font-mono); font-size: 24px; font-weight: 700; color: var(--ok); }
-    .post-title { font-family: var(--font-title); font-size: 19px; font-weight: 600; letter-spacing: -.02em; }
-    .post-detail { font-size: 13.5px; color: var(--mute); line-height: 1.55; }
-    .post-img-btn { padding: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface-2); cursor: zoom-in; margin-top: auto; }
-    .post-img-btn img { width: 100%; height: 170px; object-fit: cover; transition: transform .45s var(--out); }
-    .post-img-btn:hover img { transform: scale(1.04); }
-
-    .empty-box { background: var(--surface); border: 1px dashed var(--line-strong); border-radius: 18px; padding: 36px 24px; text-align: center; color: var(--mute); }
-    .empty-box p { margin-bottom: 14px; }
-
-    /* ============================================================
-       CLOSING CTA & FOOTER
-       ============================================================ */
-    .cta-band { padding: 80px 0; border-bottom: 1px solid var(--line); }
-    .cta-box {
-      background: var(--surface);
-      border: 1px solid var(--line-strong);
-      border-radius: 22px;
-      padding: 42px 36px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
-      box-shadow: 0 24px 60px -28px rgba(0, 0, 0, .45);
+      font-size: 12.5px;
+      color: var(--mute);
     }
-    .cta-box h2 { font-family: var(--font-title); font-size: clamp(28px, 3.4vw, 42px); font-weight: 600; letter-spacing: -.035em; line-height: 1.04; }
-    .cta-box p { color: var(--mute); max-width: 500px; margin-top: 8px; }
-    .cta-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .pass-meta button, .pass-meta a {
+      background: none;
+      border: 0;
+      padding: 0;
+      color: var(--ink);
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .pass-meta button:hover, .pass-meta a:hover { text-decoration: underline; }
 
-    footer { padding: 42px 0 56px; color: var(--mute); font-size: 13px; }
-    .foot-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding-bottom: 22px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+    /* Section III: Payouts & Trades Editorial Ledger + Tilted Proof Prints */
+    .ledger-list { border-top: 1px solid var(--line); }
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1.4fr) auto auto;
+      align-items: center;
+      gap: 20px;
+      padding: 22px 4px;
+      border-bottom: 1px solid var(--line);
+      transition: padding-left .3s var(--spring), border-color .2s ease;
+    }
+    .ledger-row:hover { padding-left: 10px; border-bottom-color: var(--ink); }
+    .l-date { font-family: var(--font-mono); font-size: 12px; color: var(--mute); }
+    .l-title { font-family: var(--font-title); font-size: 20px; font-weight: 500; letter-spacing: -.02em; }
+    .l-detail { display: block; font-size: 13.5px; color: var(--mute); margin-top: 3px; }
+    .l-amt { font-family: var(--font-mono); font-size: 17px; font-weight: 600; color: var(--ok); white-space: nowrap; }
+    .l-acts { display: flex; align-items: center; gap: 12px; }
+    .l-thumb {
+      width: 52px;
+      height: 38px;
+      border-radius: 3px;
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      padding: 0;
+      background: var(--sheet);
+      cursor: zoom-in;
+      transform: rotate(-3deg);
+      transition: transform .3s var(--spring);
+    }
+    .l-thumb:hover { transform: rotate(0deg) scale(1.12); }
+    .l-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    .ed-empty {
+      padding: 28px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: var(--mute);
+    }
+
+    /* Section IV: Editorial Closing & Footer */
+    .closing { padding: 110px 0 72px; text-align: center; }
+    .closing h2 { margin: 0 auto; max-width: 780px; font: 500 clamp(36px, 5vw, 72px)/.98 var(--font-title); letter-spacing: -.045em; }
+    .closing p { margin: 16px auto 28px; max-width: 480px; color: var(--mute); font-size: 16.5px; }
+    .closing-btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+    footer { padding: 34px 0 54px; border-top: 1px solid var(--line); color: var(--mute); font-size: 13px; }
+    .foot-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 16px; }
     .foot-links { display: flex; flex-wrap: wrap; gap: 18px; font-weight: 500; }
     .foot-links a:hover { color: var(--ink); }
-    .foot-legal { font-size: 12px; line-height: 1.65; max-width: 820px; margin-bottom: 10px; }
+    .foot-legal { font-size: 12px; line-height: 1.6; max-width: 820px; margin-bottom: 10px; }
 
-    /* Lightbox */
-    .lightbox { position: fixed; inset: 0; z-index: 980; background: rgba(4, 6, 10, .86); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 24px; }
-    .lightbox.open { display: flex; }
-    .lightbox-inner { max-width: 920px; width: 100%; display: flex; flex-direction: column; gap: 12px; }
-    .lightbox-bar { display: flex; align-items: center; justify-content: space-between; color: #fff; font-size: 14px; }
-    .lightbox img { max-height: 80vh; width: auto; max-width: 100%; margin: 0 auto; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .18); }
+    /* Native Light-Dismiss <dialog> Lightbox */
+    dialog#lightbox {
+      margin: auto;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      max-width: min(920px, 94vw);
+      max-height: 90vh;
+      color: #fff;
+      overflow: visible;
+    }
+    dialog#lightbox::backdrop {
+      background: rgba(4, 6, 10, .86);
+      backdrop-filter: blur(8px);
+    }
+    .lb-box { display: flex; flex-direction: column; gap: 12px; }
+    .lb-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 14px; }
+    .lb-box img { max-height: 80vh; width: auto; max-width: 100%; border-radius: 8px; border: 1px solid rgba(255, 255, 255, .18); }
 
-    /* Dark Mode Overrides */
+    /* Dark Mode Overrides for Hero & Components */
     body.dark .sb, body.dark .pill, body.dark .seg, body.dark .scroll-cue {
       background: rgba(11, 15, 22, .86);
       border-color: rgba(214, 228, 250, .2);
       box-shadow: 0 10px 28px rgba(0, 0, 0, .45);
     }
-    body.dark .sb:focus-within { border-color: var(--blue); box-shadow: 0 12px 34px rgba(43, 123, 255, .22); }
+    body.dark .sb:focus-within { border-color: var(--accent); box-shadow: 0 12px 34px rgba(43, 123, 255, .22); }
     body.dark .res, body.dark #sdd {
       background: rgba(11, 15, 22, .96);
       border-color: rgba(214, 228, 250, .22);
@@ -1004,32 +891,29 @@
     }
     body.dark .res button.sel, body.dark .res button:hover, body.dark #sdd .it:hover { background: rgba(43, 123, 255, .16); }
     body.dark .res mark { background: var(--ok); color: #06080b; font-weight: 600; }
-    body.dark .pill.k { background: var(--blue); color: #fff; border-color: rgba(115, 173, 255, .45); box-shadow: 0 8px 24px rgba(43, 123, 255, .32); }
-    body.dark .pill span { background: var(--blue); color: #fff; }
-    body.dark .cta { background: var(--blue); color: #fff; box-shadow: 0 10px 30px rgba(43, 123, 255, .35); }
+    body.dark .pill.k { background: var(--accent); color: #fff; border-color: rgba(115, 173, 255, .45); box-shadow: 0 8px 24px rgba(43, 123, 255, .32); }
+    body.dark .pill span { background: var(--accent); color: #fff; }
+    body.dark .cta { background: var(--accent); color: #fff; box-shadow: 0 10px 30px rgba(43, 123, 255, .32); }
     body.dark .cta:hover { background: #3a85ff; }
     body.dark .chip { background: rgba(11, 15, 22, .78); border-color: rgba(214, 228, 250, .18); color: var(--mute); }
-    body.dark .chip:hover { border-color: var(--blue-bright); color: var(--ink); }
+    body.dark .chip:hover { border-color: #73adff; color: var(--ink); }
     body.dark .chip.on { background: var(--ink); color: #06080b; border-color: var(--ink); }
     body.dark .chip.on b { color: #475569; }
     body.dark .hint { background: rgba(11, 15, 22, .76); border: 1px solid rgba(214, 228, 250, .1); }
-    body.dark .seg button.on { background: var(--blue); color: #fff; }
+    body.dark .seg button.on { background: var(--accent); color: #fff; }
     body.dark .mb { box-shadow: 3px 4px 14px rgba(0, 0, 0, .65), 0 0 0 1px rgba(255, 255, 255, .14); }
     body.dark .cv { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); }
     body.dark .sh { background: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, .78) 25%, rgba(43, 123, 255, .16) 72%, transparent 100%); }
     body.dark #tip, body.dark #toast { background: rgba(11, 15, 22, .94); color: var(--ink); border: 1px solid rgba(214, 228, 250, .22); box-shadow: 0 12px 30px rgba(0, 0, 0, .6); }
-    body.dark #panel .ct { color: var(--blue-bright); }
+    body.dark #panel .ct { color: #73adff; }
     body.dark #panel .note { color: #c5d0e0; }
-    body.dark .btns .ok { background: var(--ok-soft); color: var(--ok); border-color: var(--ok); }
+    body.dark .btns .ok { background: rgba(46, 229, 157, .14); color: var(--ok); border-color: var(--ok); }
     body.dark .rb { background: rgba(11, 15, 22, .9); color: var(--ink); border: 1px solid rgba(214, 228, 250, .22); backdrop-filter: blur(12px); }
     body.dark .desk-nav, body.dark .mobile-menu { background: rgba(11, 15, 22, .88); box-shadow: 0 20px 50px rgba(0, 0, 0, .6); }
-    body.dark .btn:not(.o) { background: var(--blue); border-color: var(--blue); color: #fff; }
-    body.dark .btn:not(.o):hover { background: #3b86ff; border-color: #3b86ff; }
 
     /* Responsive */
-    @media (max-width: 980px) {
-      .desk-stage { grid-template-columns: 1fr; }
-      .firms-grid, .posts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 900px) {
+      .room-split { grid-template-columns: 1fr; gap: 36px; }
     }
 
     @media (max-width: 760px) {
@@ -1054,23 +938,20 @@
       .pill.hd, .pill.th .th-lbl { display: none; }
       .nav-links { display: none; }
       .menu-btn { display: inline-flex; }
-      .firms-grid, .posts-grid, .p2p-steps, .term-foot { grid-template-columns: 1fr; }
-      .term-stat { border-right: 0; border-bottom: 1px solid var(--line); }
-      .term-stat:last-child { border-bottom: 0; }
-      .sec { padding: 58px 0; }
-      .deck-stage { height: 340px; }
+      .ed-sec { padding: 72px 0; }
+      .ledger-row { grid-template-columns: 1fr auto; gap: 8px 16px; }
+      .l-date { grid-column: 1 / -1; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      * { transition: none !important; }
-      h1 .ln > span, .sec-title .ln > span { animation: none; transform: none; }
-      .reveal { opacity: 1; transform: none; }
+      * { transition: none !important; animation: none !important; }
+      h1 .ln > span, .ed-h .ln > span { transform: none; }
     }
   </style>
 </head>
 <body>
   <!-- ============================================================
-       HERO: INTERACTIVE 3D BOOK ORBIT
+       HERO: 100SVH INTERACTIVE 3D BOOK ORBIT
        ============================================================ -->
   <section id="hero-wrap" aria-label="Interactive 3D Trading Room">
     <div id="stage"></div>
@@ -1117,7 +998,7 @@
     <div class="hint">Drag books to throw &middot; Drag ring to spin &middot; Click to open</div>
 
     <a href="#ticker" class="scroll-cue">
-      <span>Explore Desk &amp; Codes</span>
+      <span>Inside the Room</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
     </a>
 
@@ -1132,7 +1013,7 @@
     <button class="rb" id="nx" type="button" aria-label="Next">&rarr;</button>
   </section>
 
-  <!-- Floating Glass Pill Nav (springs in when scrolled past hero) -->
+  <!-- Floating Glass Nav (springs down when scrolled past hero) -->
   <div class="float-nav" id="float-nav">
     <nav class="desk-nav" aria-label="Site navigation">
       <a href="#hero-wrap" class="brand">
@@ -1140,33 +1021,29 @@
         <span class="brand-name" id="nav-brand">Trader Capital FX</span>
       </a>
       <div class="nav-links">
-        <a href="#hero-wrap">3D Room</a>
-        <a href="#desk">Inside the Desk</a>
+        <a href="#hero-wrap">Room</a>
+        <a href="#desk">Desk &amp; P2P</a>
         <a href="#codes">Prop Codes</a>
-        <a href="#results">Payouts &amp; Trades</a>
-        <a href="#p2p">P2P Desk</a>
+        <a href="#results">Ledger</a>
       </div>
       <div class="nav-actions">
-        <button class="btn sm o" id="thb2" type="button" aria-label="Toggle theme">Theme</button>
-        <a class="btn sm" data-l="discord" target="_blank" rel="noopener">Join Discord</a>
+        <button class="pill" id="thb2" type="button" aria-label="Toggle theme">Theme</button>
+        <a class="pill k" data-l="discord" target="_blank" rel="noopener">Join Discord</a>
         <button class="menu-btn" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </nav>
     <div class="mobile-menu" id="mobile-menu">
       <a class="link" href="#hero-wrap">3D Room</a>
-      <a class="link" href="#desk">Inside the Desk</a>
-      <a class="link" href="#codes">Prop Firm Codes</a>
+      <a class="link" href="#desk">Desk &amp; P2P</a>
+      <a class="link" href="#codes">Prop Codes</a>
       <a class="link" href="#results">Payouts &amp; Trades</a>
-      <a class="link" href="#p2p">P2P Desk</a>
-      <a class="btn" data-l="discord" target="_blank" rel="noopener" style="margin-top:6px;">Enter the Discord</a>
+      <a class="pill k" data-l="discord" target="_blank" rel="noopener" style="margin-top:6px;justify-content:center;">Join Discord</a>
     </div>
   </div>
 
-  <!-- ============================================================
-       LIVE MARKET SESSION STRIP
-       ============================================================ -->
+  <!-- Quiet Hairline Session Strip -->
   <div class="ticker-bar" id="ticker" aria-label="Market sessions and community status">
     <div class="w ticker-inner">
       <div class="sessions" id="sessions-bar"></div>
@@ -1178,192 +1055,123 @@
   </div>
 
   <!-- ============================================================
-       SECTION 01: KINETIC DESK DECK + MORPHING CHART TERMINAL
+       SECTION I: INSIDE THE ROOM (EDITORIAL INDEX + 3D FOLIO SHEET)
        ============================================================ -->
-  <section class="sec" id="desk">
+  <section class="ed-sec" id="desk">
     <div class="w">
-      <div class="sec-head">
+      <div class="ed-top">
         <div>
-          <div class="sec-kicker">01 / Community Architecture</div>
-          <h2 class="sec-title reveal-title">
-            <span class="ln"><span>Built for traders</span></span>
-            <span class="ln"><span>who show up daily.</span></span>
+          <span class="ed-num">01 &mdash; INSIDE THE ROOM</span>
+          <h2 class="ed-h">
+            <span class="ln"><span>Four channels,</span></span>
+            <span class="ln"><span>open to every member.</span></span>
           </h2>
         </div>
-        <p class="sec-desc">Flick through the 3D desk deck or inspect live session price structure—every core channel is free inside Discord.</p>
+        <p class="ed-sub">Select any chapter to turn the folio sheet—no upsells, no gated tiers, everything lives inside Discord.</p>
       </div>
 
-      <div class="desk-stage reveal">
-        <!-- Left: 3D Tilt + Spring-Morphing Candlestick Terminal -->
-        <div class="t3d-wrap">
-          <div class="terminal t3d" data-tilt aria-label="Interactive market session preview">
-            <div class="term-head">
-              <div class="slide-tabs" id="pair-tabs" role="tablist" aria-label="Select instrument">
-                <span class="slide-ind"></span>
-                <button type="button" class="active" data-pair="XAUUSD">XAUUSD</button>
-                <button type="button" data-pair="EURUSD">EURUSD</button>
-                <button type="button" data-pair="NAS100">NAS100</button>
-                <button type="button" data-pair="BTCUSD">BTCUSD</button>
-              </div>
-              <div class="term-price">
-                <strong id="term-last">--</strong>
-                <span class="term-delta" id="term-delta">+0.00%</span>
-              </div>
-            </div>
-            <div class="term-canvas-wrap" id="term-wrap">
-              <canvas id="desk-canvas"></canvas>
-              <div class="term-hud">
-                <span>O <b id="hud-o">--</b></span>
-                <span>H <b id="hud-h">--</b></span>
-                <span>L <b id="hud-l">--</b></span>
-                <span>C <b id="hud-c">--</b></span>
-              </div>
-            </div>
-            <div class="term-foot">
-              <div class="term-stat">
-                <div class="term-stat-k">Key Bias</div>
-                <div class="term-stat-v" id="term-bias">London Liquidity Sweep</div>
-              </div>
-              <div class="term-stat">
-                <div class="term-stat-k">Session High / Low</div>
-                <div class="term-stat-v" id="term-range">--</div>
-              </div>
-              <div class="term-stat">
-                <div class="term-stat-k">Desk Access</div>
-                <div class="term-stat-v" style="color:var(--ok);">Free in Discord</div>
-              </div>
-            </div>
-          </div>
+      <div class="room-split folio-enter">
+        <div class="ed-index" id="ed-index">
+          <button type="button" class="ed-row on" data-ch="0">
+            <span class="ed-row-n">01</span>
+            <span class="ed-row-t">Market Breakdowns<span class="ed-row-d">Pre-London &amp; NY bias maps across FX, Gold &amp; Indices.</span></span>
+            <span class="ed-row-tag">Daily &middot; Free</span>
+          </button>
+          <button type="button" class="ed-row" data-ch="1">
+            <span class="ed-row-n">02</span>
+            <span class="ed-row-t">Prop Firm Vault<span class="ed-row-d">Maintained partner discount codes for active evaluations.</span></span>
+            <span class="ed-row-tag">Verified</span>
+          </button>
+          <button type="button" class="ed-row" data-ch="2">
+            <span class="ed-row-n">03</span>
+            <span class="ed-row-t">Funded Giveaways<span class="ed-row-d">Recurring challenge drops directly in server announcements.</span></span>
+            <span class="ed-row-tag">Recurring</span>
+          </button>
+          <button type="button" class="ed-row" data-ch="3">
+            <span class="ed-row-n">04</span>
+            <span class="ed-row-t">Crypto &harr; INR P2P<span class="ed-row-d">Ticket-tracked escrow settlements inside the Discord desk.</span></span>
+            <span class="ed-row-tag">Server Desk</span>
+          </button>
         </div>
 
-        <!-- Right: Interactive 3D Stacked Desk Deck -->
-        <div class="deck-col">
-          <div class="deck-nav-pills" id="deck-pills">
-            <button type="button" class="dk-pill on" data-dk="0">01 Breakdowns</button>
-            <button type="button" class="dk-pill" data-dk="1">02 Prop Codes</button>
-            <button type="button" class="dk-pill" data-dk="2">03 Giveaways</button>
-            <button type="button" class="dk-pill" data-dk="3">04 P2P Desk</button>
-          </div>
-          <div class="deck-stage" id="deck-stage"></div>
-          <div class="deck-controls">
-            <span class="deck-hint">Drag card or click to cycle</span>
-            <div class="deck-arrows">
-              <button type="button" class="deck-btn" id="dk-prev" aria-label="Previous desk card">&larr;</button>
-              <button type="button" class="deck-btn" id="dk-next" aria-label="Next desk card">&rarr;</button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Interactive 3-Step P2P Spring Rail -->
-      <div class="p2p-rail-card reveal" id="p2p">
-        <div class="p2p-head">
-          <div>
-            <div class="sec-kicker" style="margin-bottom:4px;">Server Liquidity Desk // Crypto &harr; INR</div>
-            <h3>Trusted P2P inside the Discord</h3>
-          </div>
-          <a class="btn sm" data-l="discord" target="_blank" rel="noopener">Open P2P Ticket</a>
-        </div>
-        <div class="p2p-track"><div class="p2p-fill" id="p2p-fill"></div></div>
-        <div class="p2p-steps" id="p2p-steps">
-          <button type="button" class="p2p-step on" data-step="1">
-            <span>STEP 01</span>
-            <strong>Open a P2P Ticket</strong>
-            <small>Start a structured settlement ticket inside the verified Discord channel.</small>
-          </button>
-          <button type="button" class="p2p-step" data-step="2">
-            <span>STEP 02</span>
-            <strong>Lock Rate &amp; Escrow</strong>
-            <small>Confirm live INR / USDT conversion rails with vetted desk counterparties.</small>
-          </button>
-          <button type="button" class="p2p-step" data-step="3">
-            <span>STEP 03</span>
-            <strong>Verified Settlement</strong>
-            <small>Complete transfer with logged receipt and zero random marketplace risk.</small>
-          </button>
+        <div class="sheet-stage">
+          <article class="folio-sheet" id="folio-sheet" aria-live="polite"></article>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ============================================================
-       SECTION 02: 3D PROP FIRM PASSES
+       SECTION II: TACTILE 3D PROP FIRM PASSES
        ============================================================ -->
-  <section class="sec" id="codes">
+  <section class="ed-sec" id="codes">
     <div class="w">
-      <div class="sec-head">
+      <div class="ed-top">
         <div>
-          <div class="sec-kicker">02 / Prop Firm Vault</div>
-          <h2 class="sec-title reveal-title">
-            <span class="ln"><span>Verified partner</span></span>
-            <span class="ln"><span>discount passes.</span></span>
+          <span class="ed-num">02 &mdash; PROP FIRM VAULT</span>
+          <h2 class="ed-h">
+            <span class="ln"><span>Partner codes,</span></span>
+            <span class="ln"><span>kept current.</span></span>
           </h2>
         </div>
-        <p class="sec-desc">Hover any pass for 3D depth, tap a code to copy, or jump straight to its 3D book in the room above.</p>
+        <p class="ed-sub">Pick your challenge size to estimate savings, then tap any 3D pass to copy its code.</p>
       </div>
 
-      <div class="vault-toolbar reveal">
-        <div class="slide-tabs" id="size-picker" role="group" aria-label="Account size savings estimator">
-          <span class="slide-ind"></span>
-          <button type="button" data-size="10000" data-fee="99">$10K</button>
-          <button type="button" data-size="25000" data-fee="199">$25K</button>
-          <button type="button" class="active" data-size="50000" data-fee="299">$50K</button>
-          <button type="button" data-size="100000" data-fee="529">$100K</button>
-          <button type="button" data-size="200000" data-fee="999">$200K</button>
+      <div class="vault-bar">
+        <div class="tablist-row" id="size-picker" role="tablist" aria-label="Account tier savings estimator">
+          <button type="button" class="t-tab" role="tab" aria-selected="false" data-size="10000" data-fee="99">$10K</button>
+          <button type="button" class="t-tab" role="tab" aria-selected="false" data-size="25000" data-fee="199">$25K</button>
+          <button type="button" class="t-tab" role="tab" aria-selected="true" data-size="50000" data-fee="299">$50K</button>
+          <button type="button" class="t-tab" role="tab" aria-selected="false" data-size="100000" data-fee="529">$100K</button>
+          <button type="button" class="t-tab" role="tab" aria-selected="false" data-size="200000" data-fee="999">$200K</button>
         </div>
-        <div class="search-box">
-          <input type="search" id="firm-search" placeholder="Filter by firm or code..." aria-label="Filter prop firms">
-        </div>
+        <input class="ul-search" type="search" id="firm-search" placeholder="Filter firms or codes..." aria-label="Filter prop firms">
       </div>
 
-      <div id="firms" class="firms-grid">
-        <div class="empty-box" style="grid-column:1/-1;"><p>Loading verified discount codes...</p></div>
-      </div>
+      <div id="firms" class="passes-grid folio-enter"></div>
     </div>
   </section>
 
   <!-- ============================================================
-       SECTION 03: PAYOUTS & TRADES FOLIO
+       SECTION III: PAYOUTS & TRADES LEDGER
        ============================================================ -->
-  <section class="sec" id="results">
+  <section class="ed-sec" id="results">
     <div class="w">
-      <div class="sec-head">
+      <div class="ed-top">
         <div>
-          <div class="sec-kicker">03 / Proof &amp; Execution</div>
-          <h2 class="sec-title reveal-title">
+          <span class="ed-num">03 &mdash; PROOF &amp; EXECUTION</span>
+          <h2 class="ed-h">
             <span class="ln"><span>Payouts and</span></span>
-            <span class="ln"><span>desk breakdowns.</span></span>
+            <span class="ln"><span>desk trades.</span></span>
           </h2>
         </div>
-        <div class="slide-tabs" id="post-tabs" role="tablist" aria-label="Filter ledger posts">
-          <span class="slide-ind"></span>
-          <button type="button" class="active" data-k="payout" role="tab" aria-selected="true">Payouts</button>
-          <button type="button" data-k="trade" role="tab" aria-selected="false">Trades</button>
-          <button type="button" data-k="all" role="tab" aria-selected="false">All Entries</button>
+        <div class="tablist-row" id="post-tabs" role="tablist" aria-label="Filter ledger posts">
+          <button type="button" class="t-tab" role="tab" aria-selected="true" data-k="payout">Payouts</button>
+          <button type="button" class="t-tab" role="tab" aria-selected="false" data-k="trade">Trades</button>
+          <button type="button" class="t-tab" role="tab" aria-selected="false" data-k="all">All</button>
         </div>
       </div>
 
-      <div id="posts" class="posts-grid">
-        <div class="empty-box" style="grid-column:1/-1;"><p>Loading community ledger...</p></div>
-      </div>
+      <div id="posts" class="folio-enter"></div>
     </div>
   </section>
 
   <!-- ============================================================
-       CLOSING KINETIC CTA & FOOTER
+       SECTION IV: CLOSING EDITORIAL & FOOTER
        ============================================================ -->
-  <section class="cta-band">
-    <div class="w t3d-wrap">
-      <div class="cta-box t3d reveal" data-tilt>
-        <div>
-          <div class="sec-kicker">04 / Community Access</div>
-          <h2>Ready for the next session?</h2>
-          <p>Join traders sharing daily market bias, prop firm discounts, funded payouts, and verified P2P inside Trader Capital FX.</p>
-        </div>
-        <div class="cta-actions">
-          <a class="btn" data-l="discord" target="_blank" rel="noopener">Join the Discord</a>
-          <a class="btn o" data-l="x" target="_blank" rel="noopener">Follow on X</a>
-        </div>
+  <section class="closing">
+    <div class="w">
+      <h2 class="ed-h">
+        <span class="ln"><span>Trade. Grow.</span></span>
+        <span class="ln"><span>Conquer together.</span></span>
+      </h2>
+      <p>Daily market bias, verified prop firm codes, giveaways, and Crypto &harr; INR P2P—all inside one Discord room.</p>
+      <div class="closing-btns">
+        <a class="cta" data-l="discord" target="_blank" rel="noopener">
+          <span>Enter the Discord</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="pill" data-l="x" target="_blank" rel="noopener">Follow on X</a>
       </div>
     </div>
   </section>
@@ -1382,16 +1190,17 @@
     </div>
   </footer>
 
-  <!-- Lightbox & Shared Tooltip / Toast -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Proof image viewer">
-    <div class="lightbox-inner">
-      <div class="lightbox-bar">
+  <!-- Native Light-Dismiss Lightbox Dialog -->
+  <dialog id="lightbox" closedby="any" aria-labelledby="lb-title">
+    <div class="lb-box">
+      <div class="lb-bar">
         <strong id="lb-title">Proof Viewer</strong>
-        <button type="button" class="btn sm o" id="lb-close" style="color:#fff;border-color:rgba(255,255,255,.3);">Close (Esc)</button>
+        <button type="button" class="pill" id="lb-close" style="height:34px;padding:0 14px;background:rgba(15,20,30,.9);color:#fff;border-color:rgba(255,255,255,.26);">Close (Esc)</button>
       </div>
       <img id="lb-img" src="" alt="">
     </div>
-  </div>
+  </dialog>
+
   <div id="tip"></div>
   <div id="toast" role="status" aria-live="polite"></div>
 
@@ -1408,12 +1217,13 @@
     const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
     const MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
     let theme = 'dark';
-    let chartReady = false;
     try { theme = localStorage.getItem('tcfx_theme') || 'dark'; } catch {}
 
     function applyTheme(t) {
       theme = t === 'day' ? 'day' : 'dark';
       document.body.classList.toggle('dark', theme === 'dark');
+      const cs = document.querySelector('meta[name="color-scheme"]');
+      if (cs) cs.content = theme === 'dark' ? 'dark' : 'light';
       try { localStorage.setItem('tcfx_theme', theme); } catch {}
       const b = $('#thb');
       if (b) {
@@ -1421,8 +1231,7 @@
         b.title = theme === 'dark' ? 'Switch to Day mode' : 'Switch to Dark mode';
       }
       const b2 = $('#thb2');
-      if (b2) b2.textContent = theme === 'dark' ? 'Day Mode' : 'Dark Mode';
-      if (chartReady) drawChart();
+      if (b2) b2.textContent = theme === 'dark' ? 'Day' : 'Dark';
     }
 
     applyTheme(theme);
@@ -1437,7 +1246,6 @@
       toast.t = setTimeout(() => t.classList.remove('on'), 1900);
     };
 
-    // Safely probe custom /api/logo before replacing reliable /assets/logo.png fallback
     function syncLogos(v) {
       const fallback = '/assets/logo.png';
       const setAll = (url) => {
@@ -1476,7 +1284,7 @@
         const k = a.dataset.l;
         const url = k === 'mail' ? (S.mail ? `mailto:${S.mail}` : '') : S[k];
         if (!url) {
-          if (a.classList.contains('hd') || a.closest('.cta-actions')) a.style.display = 'none';
+          if (a.classList.contains('hd') || a.closest('.closing-btns')) a.style.display = 'none';
         } else {
           a.style.display = '';
           a.href = url;
@@ -1751,7 +1559,7 @@
       if (it) openBook(+it.dataset.i);
       if (!ev.target.closest('.sw')) $('#res').classList.remove('on');
       if (!ev.target.closest('.rt')) $('#sdd').classList.remove('on');
-      if (foc >= 0 && !ev.target.closest('#panel,.bk,.rb,.top,.seg,.lightbox')) closeBook();
+      if (foc >= 0 && !ev.target.closest('#panel,.bk,.rb,.top,.seg,dialog')) closeBook();
     });
 
     $('#shb').onclick = () => $('#sdd').classList.toggle('on');
@@ -1778,9 +1586,7 @@
     document.querySelector('.seg').onclick = (ev) => { const b = ev.target.closest('button'); if (b) setMode(b.dataset.m); };
 
     st.addEventListener('pointerdown', (ev) => {
-      if (foc < 0 && mode === 'orbit' && !ev.target.closest('.bk')) {
-        ringDrag = { lx: ev.clientX };
-      }
+      if (foc < 0 && mode === 'orbit' && !ev.target.closest('.bk')) ringDrag = { lx: ev.clientX };
     });
 
     addEventListener('pointermove', (ev) => {
@@ -1794,9 +1600,8 @@
         tp.style.left = ev.clientX + 16 + 'px';
         tp.style.top = ev.clientY + 16 + 'px';
         tp.style.opacity = 1;
-      } else {
-        tp.style.opacity = 0;
-      }
+      } else tp.style.opacity = 0;
+
       if (drag) {
         const d = drag, n = performance.now(), dtm = Math.max(8, n - d.lt);
         d.m = Math.max(d.m, Math.hypot(ev.clientX - d.sx, ev.clientY - d.sy));
@@ -1805,8 +1610,7 @@
         d.lx = ev.clientX; d.ly = ev.clientY; d.lt = n;
         if (d.m >= 6) { d.px = ev.clientX - rect.left; d.py = ev.clientY - rect.top; }
       } else if (ringDrag) {
-        const dx = ev.clientX - ringDrag.lx;
-        pv += dx * .00045;
+        pv += (ev.clientX - ringDrag.lx) * .00045;
         ringDrag.lx = ev.clientX;
       }
     });
@@ -1828,7 +1632,7 @@
 
     addEventListener('keydown', (ev) => {
       if (ev.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) { ev.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); $('#q').focus(); }
-      else if (ev.key === 'Escape') { closeBook(); closeLightbox(); }
+      else if (ev.key === 'Escape') closeBook();
       else if (foc >= 0 && ev.key === 'ArrowRight') stepBook(1);
       else if (foc >= 0 && ev.key === 'ArrowLeft') stepBook(-1);
     });
@@ -1846,7 +1650,7 @@
     };
 
     // ============================================================
-    // FLOATING NAV + 3D TILT + SLIDING TABS + INTERACTIVE DECK
+    // SECOND HALF: FLOATING NAV, 3D FOLIO SHEET, 3D PASSES, DIALOG
     // ============================================================
     const floatNav = $('#float-nav');
     function checkFloatNav() {
@@ -1867,136 +1671,6 @@
         menuToggle.setAttribute('aria-expanded', 'false');
       }));
     }
-
-    // Bind 3D cursor tilt + specular sheen to any [data-tilt] card
-    function bindTiltCards() {
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      $$('[data-tilt]').forEach((el) => {
-        if (el.dataset.tiltBound) return;
-        el.dataset.tiltBound = '1';
-        el.addEventListener('pointermove', (ev) => {
-          const r = el.getBoundingClientRect();
-          const px = (ev.clientX - r.left) / Math.max(1, r.width) - .5;
-          const py = (ev.clientY - r.top) / Math.max(1, r.height) - .5;
-          el.style.setProperty('--rx', `${(-py * 9).toFixed(2)}deg`);
-          el.style.setProperty('--ry', `${(px * 11).toFixed(2)}deg`);
-          el.style.setProperty('--tz', '12px');
-          el.style.setProperty('--gx', `${(px * 70).toFixed(1)}%`);
-          el.style.setProperty('--sh-op', '1');
-        });
-        el.addEventListener('pointerleave', () => {
-          el.style.setProperty('--rx', '0deg');
-          el.style.setProperty('--ry', '0deg');
-          el.style.setProperty('--tz', '0px');
-          el.style.setProperty('--gx', '-40%');
-          el.style.setProperty('--sh-op', '0');
-        });
-      });
-    }
-
-    // Sliding pill indicator helper
-    function updateSlideInd(container) {
-      if (!container) return;
-      const ind = container.querySelector('.slide-ind');
-      const active = container.querySelector('button.active');
-      if (!ind || !active) return;
-      ind.style.width = `${active.offsetWidth}px`;
-      ind.style.transform = `translateX(${active.offsetLeft - 3}px)`;
-    }
-    $$('.slide-tabs').forEach((c) => updateSlideInd(c));
-    addEventListener('resize', () => $$('.slide-tabs').forEach((c) => updateSlideInd(c)));
-
-    // Interactive 3D Stacked Desk Deck
-    const DESK_CARDS = [
-      { idx: '01 // MARKET BREAKDOWNS', tag: 'Daily Pre-Market', title: 'Pre-Session Analysis & Execution Maps', body: 'Directional bias, higher-timeframe liquidity draws, and invalidation zones shared ahead of London and New York open across FX majors, Gold, and US Indices.', footL: 'Instruments: <b>XAUUSD · EURUSD · NAS100</b>', footR: 'Free Access', col: '#2b7bff' },
-      { idx: '02 // PROP INTELLIGENCE', tag: 'Verified Codes', title: 'Discounted Evaluations Vault', body: 'Vetted prop firm partner codes maintained in one live vault—paired with an account-tier savings calculator so you never test expired coupons.', footL: 'Status: <b>Maintained by Desk</b>', footR: 'Partner Vault', col: '#f26b1d' },
-      { idx: '03 // COMMUNITY DROPS', tag: 'Recurring', title: 'Funded Account Giveaways', body: 'Active server giveaways for funded evaluation challenges and community rewards, open directly to members inside the Discord.', footL: 'Entry: <b>Discord Announcements</b>', footR: 'Member Perks', col: '#2ee59d' },
-      { idx: '04 // SERVER LIQUIDITY DESK', tag: 'Crypto ↔ INR', title: 'Trusted P2P in the Server', body: 'Clean Crypto ↔ INR settlements with structured ticket tracking, live rate confirmation, and escrow verification inside Discord.', footL: 'Rails: <b>USDT · INR Escrow</b>', footR: 'Verified Desk', col: '#c9b8ee' }
-    ];
-    let dkIdx = 0;
-    const deckStage = $('#deck-stage');
-    if (deckStage) {
-      deckStage.innerHTML = DESK_CARDS.map((c, i) => `
-        <article class="dcard" data-dk-card="${i}">
-          <div class="dcard-stripe" style="background:${c.col}"></div>
-          <div class="cell-top">
-            <span class="cell-idx">${c.idx}</span>
-            <span class="cell-tag">${c.tag}</span>
-          </div>
-          <div class="dcard-body">
-            <h3>${c.title}</h3>
-            <p>${c.body}</p>
-          </div>
-          <div class="dcard-foot">
-            <span>${c.footL}</span>
-            <b>${c.footR}</b>
-          </div>
-        </article>
-      `).join('');
-
-      let dkDrag = null;
-      function layoutDeck(dragDX = 0) {
-        const cards = [...deckStage.querySelectorAll('.dcard')];
-        const n = cards.length;
-        cards.forEach((card, i) => {
-          const offset = (i - dkIdx + n) % n;
-          if (offset === 0) {
-            card.style.zIndex = 20;
-            card.style.opacity = 1;
-            const rot = dragDX * .05;
-            card.style.transform = `translate3d(${dragDX}px, 0px, 0px) rotateZ(${rot}deg) scale(1)`;
-            card.style.setProperty('--gx', `${dragDX * .25}%`);
-          } else {
-            card.style.zIndex = 20 - offset;
-            card.style.opacity = offset === 3 ? .48 : (1 - offset * .18);
-            const ty = offset * 14;
-            const tz = -offset * 46;
-            const sc = 1 - offset * .045;
-            const rz = (offset % 2 ? 1 : -1) * offset * 1.4;
-            card.style.transform = `translate3d(${offset * 8}px, ${ty}px, ${tz}px) rotateZ(${rz}deg) scale(${sc})`;
-          }
-        });
-        $$('.dk-pill').forEach((p, idx) => p.classList.toggle('on', idx === dkIdx));
-      }
-
-      function stepDeck(d) { dkIdx = (dkIdx + d + DESK_CARDS.length) % DESK_CARDS.length; layoutDeck(); }
-      layoutDeck();
-
-      $('#dk-prev').onclick = () => stepDeck(-1);
-      $('#dk-next').onclick = () => stepDeck(1);
-      $$('.dk-pill').forEach((p) => p.addEventListener('click', () => { dkIdx = Number(p.dataset.dk); layoutDeck(); }));
-
-      deckStage.addEventListener('pointerdown', (ev) => {
-        dkDrag = { sx: ev.clientX, dx: 0 };
-        deckStage.querySelectorAll('.dcard').forEach((c) => { c.style.transition = 'none'; });
-      });
-      addEventListener('pointermove', (ev) => {
-        if (!dkDrag) return;
-        dkDrag.dx = ev.clientX - dkDrag.sx;
-        layoutDeck(dkDrag.dx);
-      });
-      addEventListener('pointerup', () => {
-        if (!dkDrag) return;
-        const dx = dkDrag.dx;
-        dkDrag = null;
-        deckStage.querySelectorAll('.dcard').forEach((c) => { c.style.transition = ''; });
-        if (Math.abs(dx) > 48) stepDeck(dx < 0 ? 1 : -1);
-        else if (Math.abs(dx) < 6) stepDeck(1);
-        else layoutDeck();
-      });
-    }
-
-    // P2P 3-Step Spring Rail
-    const p2pFill = $('#p2p-fill');
-    $$('.p2p-step').forEach((btn) => {
-      const activate = () => {
-        const s = Number(btn.dataset.step);
-        $$('.p2p-step').forEach((b) => b.classList.toggle('on', b === btn));
-        if (p2pFill) p2pFill.style.width = `${(s / 3) * 100}%`;
-      };
-      btn.addEventListener('click', activate);
-      btn.addEventListener('pointerenter', activate);
-    });
 
     // Real-time FX Session Clock (UTC)
     const SESSIONS = [
@@ -2024,7 +1698,121 @@
     updateClock();
     setInterval(updateClock, 1000);
 
-    // Prop Firms Vault
+    // Chapter Folio Sheet (replaces generic dashboard boxes)
+    const CHAPTERS = [
+      {
+        k: 'Chapter 01 · Breakdowns',
+        h: 'Pre-Session Analysis',
+        p: 'Daily directional bias, liquidity draws, and invalidation zones shared ahead of London and New York open across FX majors, Gold, and US Indices.',
+        rows: [['Pairs', 'XAUUSD · EURUSD · NAS100'], ['Cadence', 'Daily Pre-Open'], ['Access', 'Free in Discord']],
+        cta: 'Read in Discord',
+        href: () => safe(S.discord)
+      },
+      {
+        k: 'Chapter 02 · Prop Intelligence',
+        h: 'Verified Partner Codes',
+        p: 'One live vault of vetted prop firm discounts maintained by the desk—so you never test expired coupons at evaluation checkout.',
+        rows: [['Coverage', 'Active Partner Firms'], ['Savings', 'Tier Estimator Below'], ['Updates', 'Maintained Live']],
+        cta: 'Jump to Codes ↓',
+        anchor: '#codes'
+      },
+      {
+        k: 'Chapter 03 · Community Drops',
+        h: 'Regular Giveaways',
+        p: 'Funded evaluation accounts and member rewards dropped directly inside Discord announcements with transparent winner logs.',
+        rows: [['Prizes', 'Funded Challenges'], ['Entry', 'Open to Members'], ['Channel', 'Discord Drops']],
+        cta: 'Enter Discord',
+        href: () => safe(S.discord)
+      },
+      {
+        k: 'Chapter 04 · Liquidity Desk',
+        h: 'Crypto ↔ INR P2P',
+        p: 'Clean USDT and INR settlements inside our Discord server with structured ticket tracking, locked rates, and logged escrow receipts.',
+        rows: [['Step 01', 'Open P2P ticket'], ['Step 02', 'Confirm rate & rails'], ['Step 03', 'Verified settlement']],
+        cta: 'Open P2P Ticket',
+        href: () => safe(S.discord)
+      }
+    ];
+    let chIdx = 0;
+    const sheetEl = $('#folio-sheet');
+
+    function renderChapter(idx) {
+      chIdx = idx;
+      const c = CHAPTERS[idx];
+      $$('#ed-index .ed-row').forEach((r, k) => r.classList.toggle('on', k === idx));
+      if (!sheetEl) return;
+      sheetEl.classList.add('flip');
+      setTimeout(() => {
+        const actionHTML = c.anchor
+          ? `<a class="cta" href="${c.anchor}">${e(c.cta)}</a>`
+          : `<a class="cta" href="${c.href()}" target="_blank" rel="noopener">${e(c.cta)}</a>`;
+        sheetEl.innerHTML = `
+          <div>
+            <div class="sh-k">${e(c.k)}</div>
+            <h3 class="sh-h">${e(c.h)}</h3>
+            <p class="sh-p">${e(c.p)}</p>
+          </div>
+          <div class="sh-list">
+            ${c.rows.map((r) => `<div class="sh-li"><span>${e(r[0])}</span><b>${e(r[1])}</b></div>`).join('')}
+          </div>
+          <div class="sh-foot">
+            <span class="mono" style="font-size:11px;color:var(--mute);">TCFX // FOLIO 0${idx + 1}</span>
+            ${actionHTML}
+          </div>`;
+        sheetEl.classList.remove('flip');
+      }, 140);
+    }
+    if (sheetEl) {
+      renderChapter(0);
+      $$('#ed-index .ed-row').forEach((btn) => {
+        const pick = () => { const n = Number(btn.dataset.ch); if (n !== chIdx) renderChapter(n); };
+        btn.addEventListener('click', pick);
+        btn.addEventListener('pointerenter', pick);
+      });
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        sheetEl.addEventListener('pointermove', (ev) => {
+          const r = sheetEl.getBoundingClientRect();
+          const px = (ev.clientX - r.left) / Math.max(1, r.width) - .5;
+          const py = (ev.clientY - r.top) / Math.max(1, r.height) - .5;
+          sheetEl.style.setProperty('--rx', `${(-py * 10).toFixed(2)}deg`);
+          sheetEl.style.setProperty('--ry', `${(px * 14).toFixed(2)}deg`);
+          sheetEl.style.setProperty('--gx', `${(px * 70).toFixed(1)}%`);
+        });
+        sheetEl.addEventListener('pointerleave', () => {
+          sheetEl.style.setProperty('--rx', '1.5deg');
+          sheetEl.style.setProperty('--ry', '-4deg');
+          sheetEl.style.setProperty('--gx', '-25%');
+        });
+      }
+    }
+
+    // Bind 3D tilt + specular sheen to tactile pass books
+    function bindPassTilt() {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      $$('.pass-book').forEach((el) => {
+        if (el.dataset.tb) return;
+        el.dataset.tb = '1';
+        el.addEventListener('pointermove', (ev) => {
+          const r = el.getBoundingClientRect();
+          const px = (ev.clientX - r.left) / Math.max(1, r.width) - .5;
+          const py = (ev.clientY - r.top) / Math.max(1, r.height) - .5;
+          el.style.setProperty('--rx', `${(-py * 12).toFixed(2)}deg`);
+          el.style.setProperty('--ry', `${(px * 16).toFixed(2)}deg`);
+          el.style.setProperty('--rz', '0deg');
+          el.style.setProperty('--tz', '18px');
+          el.style.setProperty('--gx', `${(px * 80).toFixed(1)}%`);
+        });
+        el.addEventListener('pointerleave', () => {
+          el.style.setProperty('--rx', '0deg');
+          el.style.setProperty('--ry', '-4deg');
+          el.style.setProperty('--rz', el.dataset.tilt || '-1.5deg');
+          el.style.setProperty('--tz', '0px');
+          el.style.setProperty('--gx', '-30%');
+        });
+      });
+    }
+
+    // Prop Firms Passes
     let firmsData = [];
     let selectedTier = { size: 50000, fee: 299 };
     let firmQuery = '';
@@ -2040,55 +1828,57 @@
       const q = norm(firmQuery.trim());
       const list = firmsData.filter((f) => !q || norm(f.name + ' ' + f.code + ' ' + f.discount).includes(q));
       if (!firmsData.length) {
-        box.innerHTML = `<div class="empty-box" style="grid-column:1/-1;"><p>Prop firm discount codes are being updated by the desk. Join the Discord for instant partner codes.</p><a class="btn sm" href="${safe(S.discord)}" target="_blank" rel="noopener">Open Discord Codes</a></div>`;
+        box.style.display = 'block';
+        box.innerHTML = `<div class="ed-empty"><span>Partner discount codes are managed from the desk vault and Discord.</span><a class="pill k" href="${safe(S.discord)}" target="_blank" rel="noopener">Open Discord Codes</a></div>`;
         return;
       }
       if (!list.length) {
-        box.innerHTML = `<div class="empty-box" style="grid-column:1/-1;"><p>No matching firms for "${e(firmQuery)}".</p></div>`;
+        box.style.display = 'block';
+        box.innerHTML = `<div class="ed-empty"><span>No matching firms for &ldquo;${e(firmQuery)}&rdquo;.</span></div>`;
         return;
       }
+      box.style.display = '';
       box.innerHTML = list.map((f, idx) => {
         const pct = parseDiscountPct(f.discount);
         const saved = pct ? Math.round((selectedTier.fee * pct) / 100) : null;
         const tierLabel = `$${selectedTier.size / 1000}K`;
         const bIdx = B.findIndex((b) => b.kind === 'firm' && b.title === f.name);
-        const accent = /^#[0-9a-f]{6}$/i.test(f.color || '') ? f.color : PAL[idx % 12][0];
+        const p = palOf(f, idx);
+        const tilt = ((idx % 2 ? 1 : -1) * (1.2 + (idx % 3) * .7)).toFixed(1) + 'deg';
         return `
-          <div class="t3d-wrap">
-            <article class="firm-card t3d" data-tilt style="--pass-col:${accent}">
-              <div class="firm-spine"></div>
-              <div>
-                <div class="firm-head">
-                  <h3 class="firm-name">${e(f.name)}</h3>
-                  ${f.discount ? `<span class="firm-disc">${e(f.discount)}</span>` : ''}
-                </div>
-                <p class="firm-est">${saved !== null ? `Est. <b>~$${saved} saved</b> on a typical ${tierLabel} challenge` : `Verified partner discount for ${tierLabel}+ evaluations`}</p>
+          <div class="pass-wrap">
+            <button type="button" class="pass-book" data-copy="${e(f.code)}" data-tilt="${tilt}" style="background:${p[0]};color:${p[2]};--rz:${tilt}" aria-label="Copy discount code ${e(f.code)} for ${e(f.name)}">
+              <div class="pass-top">
+                <span>${e(f.discount || 'Partner')}</span>
+                <span>${tierLabel}</span>
               </div>
-              <button type="button" class="code-btn" data-copy="${e(f.code)}" aria-label="Copy code ${e(f.code)}">
-                <span class="code-val">${e(f.code)}</span>
-                <span class="code-hint">Copy code</span>
-              </button>
-              <div class="firm-foot">
-                ${bIdx >= 0 ? `<button type="button" class="book-jump" data-open-book="${bIdx}">Open 3D book &uarr;</button>` : `<span class="mono" style="font-size:11px;">Apply at checkout</span>`}
-                ${f.url ? `<a class="firm-link" href="${safe(f.url)}" target="_blank" rel="noopener">Visit ${e(f.name)} &rarr;</a>` : `<span>Partner code</span>`}
+              <div class="pass-mid">
+                <h3>${e(f.name)}</h3>
+                <p>${saved !== null ? `Est. ~$${saved} off` : 'Verified evaluation code'}</p>
               </div>
-            </article>
+              <div class="pass-code">
+                <span>${e(f.code)}</span>
+                <span class="code-hint">Copy</span>
+              </div>
+            </button>
+            <div class="pass-meta">
+              ${bIdx >= 0 ? `<button type="button" data-open-book="${bIdx}">Open 3D book &uarr;</button>` : `<span>Tap cover to copy</span>`}
+              ${f.url ? `<a href="${safe(f.url)}" target="_blank" rel="noopener">Visit firm &rarr;</a>` : ''}
+            </div>
           </div>`;
       }).join('');
-      bindTiltCards();
+      bindPassTilt();
     }
 
     const sizePicker = $('#size-picker');
     if (sizePicker) {
-      sizePicker.querySelectorAll('button').forEach((btn) => btn.addEventListener('click', () => {
-        sizePicker.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        updateSlideInd(sizePicker);
+      const tabs = [...sizePicker.querySelectorAll('.t-tab')];
+      tabs.forEach((btn) => btn.addEventListener('click', () => {
+        tabs.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
         selectedTier = { size: Number(btn.dataset.size), fee: Number(btn.dataset.fee) };
         renderFirms();
       }));
     }
-
     if ($('#firm-search')) $('#firm-search').addEventListener('input', (ev) => { firmQuery = ev.target.value; renderFirms(); });
 
     document.addEventListener('click', async (ev) => {
@@ -2099,250 +1889,74 @@
       const code = btn.dataset.copy, hint = btn.querySelector('.code-hint');
       try {
         await navigator.clipboard.writeText(code);
-        if (hint) { hint.textContent = 'Copied'; setTimeout(() => { hint.textContent = 'Copy code'; }, 1400); }
+        if (hint) { hint.textContent = 'Copied ✓'; setTimeout(() => { hint.textContent = 'Copy'; }, 1400); }
         toast(`Copied code ${code}`);
       } catch { toast(`Code: ${code}`); }
     });
 
-    // Payouts & Trades Ledger + Lightbox
+    // Payouts & Trades Editorial Ledger
     let postsData = [];
     const postTabs = $('#post-tabs');
     function renderPosts(kind) {
       if (postTabs) {
-        postTabs.querySelectorAll('button').forEach((b) => {
-          const on = b.dataset.k === kind;
-          b.classList.toggle('active', on);
-          b.setAttribute('aria-selected', String(on));
-        });
-        updateSlideInd(postTabs);
+        postTabs.querySelectorAll('.t-tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.k === kind)));
       }
       const box = $('#posts');
       if (!box) return;
       const filtered = kind === 'all' ? postsData.filter((p) => p.type !== 'perk') : postsData.filter((p) => p.type === kind);
       if (!filtered.length) {
         const label = kind === 'all' ? 'entries' : `${kind}s`;
-        box.innerHTML = `<div class="empty-box" style="grid-column:1/-1;"><p>No ${label} posted on the web ledger yet. Live breakdowns and payouts are shared daily in Discord.</p><a class="btn sm" href="${safe(S.discord)}" target="_blank" rel="noopener">View Live in Discord</a></div>`;
+        box.innerHTML = `<div class="ed-empty"><span>No ${label} posted on the web ledger yet—live payouts and trade breakdowns are shared daily in Discord.</span><a class="pill k" href="${safe(S.discord)}" target="_blank" rel="noopener">View in Discord</a></div>`;
         return;
       }
-      box.innerHTML = filtered.map((p) => {
+      box.innerHTML = `<div class="ledger-list">${filtered.map((p) => {
         const imgUrl = p.image ? safe(p.image) : '';
         const bIdx = B.findIndex((b) => (b.kind === 'trade' || b.kind === 'payout') && b.title === p.title);
         return `
-          <div class="t3d-wrap">
-            <article class="post-card t3d" data-tilt>
-              <div class="post-meta">
-                <span class="post-kind">${e(p.type || 'entry')}</span>
-                <span>${e(p.date || '')}</span>
-              </div>
-              ${p.amount ? `<div class="post-amt">${e(p.amount)}</div>` : ''}
-              <h3 class="post-title">${e(p.title)}</h3>
-              ${p.detail ? `<p class="post-detail">${e(p.detail)}</p>` : ''}
-              ${imgUrl && imgUrl !== '#' ? `<button type="button" class="post-img-btn" data-lb-src="${imgUrl}" data-lb-title="${e(p.title)}"><img src="${imgUrl}" alt="${e(p.title)}" loading="lazy"></button>` : ''}
-              ${bIdx >= 0 ? `<div style="margin-top:4px;"><button type="button" class="book-jump" data-open-book="${bIdx}">Open 3D book &uarr;</button></div>` : ''}
-            </article>
+          <div class="ledger-row">
+            <div class="l-date">${e(p.date || p.type || '')}</div>
+            <div>
+              <div class="l-title">${e(p.title)}</div>
+              ${p.detail ? `<span class="l-detail">${e(p.detail)}</span>` : ''}
+            </div>
+            <div class="l-amt">${e(p.amount || '')}</div>
+            <div class="l-acts">
+              ${imgUrl && imgUrl !== '#' ? `<button type="button" class="l-thumb" data-lb-src="${imgUrl}" data-lb-title="${e(p.title)}"><img src="${imgUrl}" alt="${e(p.title)}" loading="lazy"></button>` : ''}
+              ${bIdx >= 0 ? `<button type="button" class="pill" style="height:32px;padding:0 12px;font-size:12px;" data-open-book="${bIdx}">Book &uarr;</button>` : ''}
+            </div>
           </div>`;
-      }).join('');
-      bindTiltCards();
+      }).join('')}</div>`;
     }
-    if (postTabs) postTabs.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => renderPosts(b.dataset.k)));
+    if (postTabs) postTabs.querySelectorAll('.t-tab').forEach((b) => b.addEventListener('click', () => renderPosts(b.dataset.k)));
 
+    // Native <dialog closedby="any"> Lightbox + Safari fallback
     const lb = $('#lightbox'), lbImg = $('#lb-img'), lbTitle = $('#lb-title');
     function openLightbox(src, title) {
       if (!lb || !lbImg || !src) return;
       lbImg.src = src; lbImg.alt = title || 'Proof image';
       if (lbTitle) lbTitle.textContent = title || 'Proof Viewer';
-      lb.classList.add('open');
+      if (typeof lb.showModal === 'function') lb.showModal();
     }
     function closeLightbox() {
       if (!lb) return;
-      lb.classList.remove('open');
+      if (lb.open && typeof lb.close === 'function') lb.close();
       if (lbImg) lbImg.src = '';
+    }
+    if (lb && !('closedBy' in HTMLDialogElement.prototype)) {
+      lb.addEventListener('click', (ev) => {
+        if (ev.target !== lb) return;
+        const r = lb.getBoundingClientRect();
+        if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) closeLightbox();
+      });
     }
     document.addEventListener('click', (ev) => {
       const tr = ev.target.closest('[data-lb-src]');
       if (tr) openLightbox(tr.dataset.lbSrc, tr.dataset.lbTitle);
-      else if (ev.target === lb) closeLightbox();
     });
     if ($('#lb-close')) $('#lb-close').addEventListener('click', closeLightbox);
 
-    // Morphing Candlestick Terminal (interpolates between pairs smoothly!)
-    const PAIR_PRESETS = {
-      XAUUSD: { base: 2648.4, step: 2.8, dec: 2, bias: 'London Liquidity Sweep' },
-      EURUSD: { base: 1.0842, step: 0.0011, dec: 4, bias: 'NY Session Continuation' },
-      NAS100: { base: 21140.5, step: 28, dec: 1, bias: 'Opening Range Break' },
-      BTCUSD: { base: 96420, step: 340, dec: 0, bias: 'HTF Demand Reclaim' }
-    };
-    let currentPair = 'XAUUSD', candles = [], dispCandles = [], hoverIdx = -1, morphAnim = null;
-
-    function genSeries(pair) {
-      const cfg = PAIR_PRESETS[pair], arr = [];
-      let price = cfg.base - cfg.step * 6;
-      for (let i = 0; i < 46; i++) {
-        const drift = (Math.sin(i * .28) * .25 + (Math.random() - .45)) * cfg.step;
-        const o = price, c = o + drift;
-        arr.push({ o, c, h: Math.max(o, c) + Math.random() * cfg.step * .85, l: Math.min(o, c) - Math.random() * cfg.step * .85, v: .25 + Math.random() * .75 });
-        price = c;
-      }
-      return arr;
-    }
-
-    function buildCandles(pair, animate = false) {
-      const next = genSeries(pair);
-      if (!animate || !dispCandles.length) {
-        candles = next;
-        dispCandles = next.map((c) => ({ ...c }));
-        updateTermHeader();
-        drawChart();
-        return;
-      }
-      // Normalize starting shapes into target range before morphing smoothly
-      const nHi = Math.max(...next.map((c) => c.h)), nLo = Math.min(...next.map((c) => c.l));
-      const oHi = Math.max(...dispCandles.map((c) => c.h)), oLo = Math.min(...dispCandles.map((c) => c.l));
-      const oSpan = Math.max(1e-6, oHi - oLo), nSpan = Math.max(1e-6, nHi - nLo);
-      const from = dispCandles.map((c) => ({
-        o: nLo + ((c.o - oLo) / oSpan) * nSpan,
-        c: nLo + ((c.c - oLo) / oSpan) * nSpan,
-        h: nLo + ((c.h - oLo) / oSpan) * nSpan,
-        l: nLo + ((c.l - oLo) / oSpan) * nSpan,
-        v: c.v
-      }));
-      candles = next;
-      if (morphAnim) cancelAnimationFrame(morphAnim);
-      const t0 = performance.now(), dur = 460;
-      const step = (now) => {
-        const u = Math.min(1, (now - t0) / dur);
-        const e1 = 1 - Math.pow(1 - u, 3);
-        dispCandles = candles.map((tg, i) => ({
-          o: from[i].o + (tg.o - from[i].o) * e1,
-          c: from[i].c + (tg.c - from[i].c) * e1,
-          h: from[i].h + (tg.h - from[i].h) * e1,
-          l: from[i].l + (tg.l - from[i].l) * e1,
-          v: from[i].v + (tg.v - from[i].v) * e1
-        }));
-        updateTermHeader();
-        drawChart();
-        if (u < 1) morphAnim = requestAnimationFrame(step);
-      };
-      morphAnim = requestAnimationFrame(step);
-    }
-
-    function fmtPrice(val, dec) { return Number(val).toFixed(dec); }
-    function updateTermHeader() {
-      const src = dispCandles.length ? dispCandles : candles;
-      if (!src.length) return;
-      const cfg = PAIR_PRESETS[currentPair], last = candles[candles.length - 1], active = hoverIdx >= 0 && src[hoverIdx] ? src[hoverIdx] : last;
-      const pct = ((last.c - candles[0].o) / candles[0].o) * 100;
-      $('#term-last').textContent = fmtPrice(last.c, cfg.dec);
-      const de = $('#term-delta');
-      de.textContent = `${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%`;
-      de.classList.toggle('down', pct < 0);
-      $('#term-bias').textContent = cfg.bias;
-      const hi = Math.max(...candles.map((c) => c.h)), lo = Math.min(...candles.map((c) => c.l));
-      $('#term-range').textContent = `${fmtPrice(hi, cfg.dec)} / ${fmtPrice(lo, cfg.dec)}`;
-      $('#hud-o').textContent = fmtPrice(active.o, cfg.dec);
-      $('#hud-h').textContent = fmtPrice(active.h, cfg.dec);
-      $('#hud-l').textContent = fmtPrice(active.l, cfg.dec);
-      $('#hud-c').textContent = fmtPrice(active.c, cfg.dec);
-    }
-
-    const canvas = $('#desk-canvas'), wrap = $('#term-wrap'), ctx = canvas ? canvas.getContext('2d') : null;
-    function drawChart() {
-      const src = dispCandles.length ? dispCandles : candles;
-      if (!canvas || !ctx || !src.length) return;
-      const isDark = theme === 'dark';
-      const dpr = window.devicePixelRatio || 1, rect = wrap.getBoundingClientRect();
-      const w = Math.max(280, Math.floor(rect.width)), h = Math.max(180, Math.floor(rect.height));
-      if (canvas.width !== w * dpr || canvas.height !== h * dpr) { canvas.width = w * dpr; canvas.height = h * dpr; }
-      ctx.save(); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
-      const padTop = 36, padBot = 28, padRight = 64, padLeft = 14, plotW = w - padLeft - padRight, plotH = h - padTop - padBot;
-      const hi = Math.max(...src.map((c) => c.h)), lo = Math.min(...src.map((c) => c.l)), span = Math.max(1e-6, hi - lo);
-      const yOf = (p) => padTop + ((hi - p) / span) * plotH, cfg = PAIR_PRESETS[currentPair];
-
-      ctx.font = '10.5px "JetBrains Mono", monospace';
-      ctx.textAlign = 'left';
-      for (let i = 0; i <= 4; i++) {
-        const ratio = i / 4, y = padTop + ratio * plotH, pv2 = hi - ratio * span;
-        ctx.strokeStyle = isDark ? 'rgba(214,228,250,.06)' : 'rgba(20,20,20,.07)';
-        ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(padLeft, y); ctx.lineTo(w - padRight, y); ctx.stroke();
-        ctx.fillStyle = isDark ? '#5d6c80' : '#86827a';
-        ctx.fillText(fmtPrice(pv2, cfg.dec), w - padRight + 8, y + 3);
-      }
-
-      ctx.setLineDash([4, 4]);
-      ctx.strokeStyle = isDark ? 'rgba(46,229,157,.38)' : 'rgba(31,138,76,.4)';
-      ctx.beginPath(); ctx.moveTo(padLeft, yOf(hi)); ctx.lineTo(w - padRight, yOf(hi)); ctx.stroke();
-      ctx.setLineDash([]);
-
-      const stepW = plotW / src.length, bodyW = Math.max(3, stepW * .56);
-      src.forEach((c, idx) => {
-        const cx = padLeft + idx * stepW + stepW / 2, bull = c.c >= c.o;
-        const vh = c.v * 18;
-        ctx.fillStyle = bull ? (isDark ? 'rgba(43,123,255,.16)' : 'rgba(20,20,20,.1)') : (isDark ? 'rgba(99,117,143,.14)' : 'rgba(134,130,122,.14)');
-        ctx.fillRect(cx - bodyW / 2, h - vh - 6, bodyW, vh);
-        ctx.strokeStyle = bull ? (isDark ? '#73adff' : '#141414') : (isDark ? '#7b8da6' : '#9c968b');
-        ctx.lineWidth = 1.25; ctx.beginPath(); ctx.moveTo(cx, yOf(c.h)); ctx.lineTo(cx, yOf(c.l)); ctx.stroke();
-        const top = yOf(Math.max(c.o, c.c)), bot = yOf(Math.min(c.o, c.c));
-        ctx.fillStyle = bull ? (isDark ? '#2b7bff' : '#141414') : (isDark ? '#63758f' : '#a8a297');
-        ctx.fillRect(cx - bodyW / 2, top, bodyW, Math.max(2, bot - top));
-      });
-
-      const lastC = src[src.length - 1], ly = yOf(lastC.c);
-      ctx.setLineDash([2, 3]);
-      ctx.strokeStyle = isDark ? 'rgba(115,173,255,.65)' : 'rgba(20,20,20,.45)';
-      ctx.beginPath(); ctx.moveTo(padLeft, ly); ctx.lineTo(w - padRight, ly); ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.fillStyle = isDark ? '#2b7bff' : '#141414';
-      ctx.fillRect(w - padRight + 4, ly - 9, padRight - 8, 18);
-      ctx.fillStyle = '#ffffff';
-      ctx.fillText(fmtPrice(lastC.c, cfg.dec), w - padRight + 8, ly + 3.5);
-
-      if (hoverIdx >= 0 && src[hoverIdx]) {
-        const hc = src[hoverIdx], hx = padLeft + hoverIdx * stepW + stepW / 2, hy = yOf(hc.c);
-        ctx.strokeStyle = isDark ? 'rgba(238,243,251,.28)' : 'rgba(20,20,20,.25)';
-        ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(hx, padTop); ctx.lineTo(hx, h - padBot); ctx.moveTo(padLeft, hy); ctx.lineTo(w - padRight, hy); ctx.stroke();
-      }
-      ctx.restore();
-    }
-
-    const pairTabs = $('#pair-tabs');
-    if (wrap && canvas) {
-      chartReady = true;
-      buildCandles(currentPair, false);
-      addEventListener('resize', drawChart);
-      wrap.addEventListener('pointermove', (ev) => {
-        const rect = wrap.getBoundingClientRect();
-        const idx = Math.floor(((ev.clientX - rect.left - 14) / Math.max(1, rect.width - 78)) * candles.length);
-        hoverIdx = idx >= 0 && idx < candles.length ? idx : -1;
-        updateTermHeader(); drawChart();
-      });
-      wrap.addEventListener('pointerleave', () => { hoverIdx = -1; updateTermHeader(); drawChart(); });
-      if (pairTabs) {
-        pairTabs.querySelectorAll('button').forEach((btn) => btn.addEventListener('click', () => {
-          pairTabs.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          updateSlideInd(pairTabs);
-          currentPair = btn.dataset.pair;
-          hoverIdx = -1;
-          buildCandles(currentPair, true);
-        }));
-      }
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        setInterval(() => {
-          if (!candles.length) return;
-          const cfg = PAIR_PRESETS[currentPair], lastC = candles[candles.length - 1], dispLast = dispCandles[dispCandles.length - 1];
-          lastC.c += (Math.random() - .49) * cfg.step * .28;
-          lastC.h = Math.max(lastC.h, lastC.c);
-          lastC.l = Math.min(lastC.l, lastC.c);
-          if (dispLast) { dispLast.c = lastC.c; dispLast.h = lastC.h; dispLast.l = lastC.l; }
-          updateTermHeader(); drawChart();
-        }, 950);
-      }
-    }
-
-    bindTiltCards();
-
-    // Scroll reveal for titles & blocks
-    const reveals = $$('.reveal, .reveal-title');
+    // Editorial heading line-mask reveal (with IntersectionObserver)
+    const heads = $$('.ed-h');
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((entries) => {
         entries.forEach((en) => {
@@ -2352,10 +1966,8 @@
           }
         });
       }, { threshold: .05, rootMargin: '0px 0px 40px 0px' });
-      reveals.forEach((el) => io.observe(el));
-    } else {
-      reveals.forEach((el) => el.classList.add('in'));
-    }
+      heads.forEach((el) => io.observe(el));
+    } else heads.forEach((el) => el.classList.add('in'));
 
     // ============================================================
     // DATA HYDRATION FROM WORKER / PAGES API
