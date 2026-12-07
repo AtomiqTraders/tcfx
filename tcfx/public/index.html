@@ -9,10 +9,10 @@
   <meta property="og:description" content="Free market breakdowns, prop firm discount codes, giveaways, and vetted P2P inside one trading community.">
   <meta property="og:image" content="/assets/logo.png">
   <script src="/defaults.js"></script>
-  <link id="fav" rel="icon" href="/api/logo">
+  <link id="fav" rel="icon" href="/assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700&family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --day-paper: #f4f1ea;
@@ -34,7 +34,6 @@
       --spring: cubic-bezier(.34, 1.56, .64, 1);
       --out: cubic-bezier(.16, 1, .3, 1);
       --font-title: "Inter Tight", Inter, system-ui, sans-serif;
-      --font-display: "Barlow Condensed", "Inter Tight", system-ui, sans-serif;
       --font-sans: "Inter", system-ui, sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
       --container: 1180px;
@@ -73,8 +72,8 @@
       --ink: #eef3fb;
       --mute: #8a99ad;
       --mute-2: #5d6c80;
-      --surface: #0d131d;
-      --surface-2: #121a27;
+      --surface: #0c111a;
+      --surface-2: #111926;
       --line: rgba(214, 228, 250, .11);
       --line-strong: rgba(214, 228, 250, .22);
       --blue: #2b7bff;
@@ -85,8 +84,8 @@
       --danger: #ff6b6b;
       color-scheme: dark;
       background:
-        radial-gradient(ellipse 70% 50% at 50% 18%, rgba(43, 123, 255, .11), transparent 68%),
-        repeating-linear-gradient(90deg, rgba(214, 228, 250, .022) 0 1px, transparent 1px 120px),
+        radial-gradient(ellipse 70% 50% at 50% 14%, rgba(43, 123, 255, .11), transparent 68%),
+        repeating-linear-gradient(90deg, rgba(214, 228, 250, .02) 0 1px, transparent 1px 120px),
         #06080b;
     }
 
@@ -113,15 +112,30 @@
       height: 100svh;
       min-height: 620px;
       overflow: hidden;
-      border-bottom: 1px solid var(--line);
+    }
+
+    #hero-wrap::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 84px;
+      pointer-events: none;
+      z-index: 5;
+      background: linear-gradient(180deg, transparent, var(--paper));
+    }
+
+    body.dark #hero-wrap::after {
+      background: linear-gradient(180deg, transparent, #06080b);
     }
 
     body.fc #hero-wrap {
       position: fixed;
       inset: 0;
       z-index: 60;
-      border-bottom: 0;
     }
+    body.fc #hero-wrap::after { display: none; }
 
     #stage {
       position: absolute;
@@ -166,7 +180,7 @@
       justify-content: center;
       gap: 10px;
     }
-    .wm img { height: 34px; width: auto; border-radius: 7px; }
+    .wm img { height: 34px; width: 34px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
     .wm.nl img { display: none; }
 
     .sw { position: relative; margin: 12px auto 0; width: 340px; max-width: 60vw; }
@@ -267,7 +281,7 @@
     }
     #hero > * { pointer-events: auto; }
     #hero h1 { margin: 0; font: 500 clamp(40px, 5.6vw, 92px)/1.02 var(--font-title); letter-spacing: -.045em; }
-    h1 .ln { display: block; overflow: hidden; padding-bottom: .06em; }
+    h1 .ln, .sec-title .ln { display: block; overflow: hidden; padding-bottom: .06em; }
     h1 .ln > span { display: block; transform: translateY(105%); animation: up 1s var(--out) forwards; }
     h1 .ln:nth-child(2) > span { animation-delay: .12s; }
     @keyframes up { to { transform: none; } }
@@ -457,66 +471,60 @@
     #nx { left: calc(50% + 8px); bottom: 24px; }
 
     /* ============================================================
-       BELOW-THE-FOLD COMPLETE SITE
+       FLOATING GLASS NAV (SPRINGS IN ON SCROLL PAST HERO)
        ============================================================ */
-    .ticker-bar {
-      border-bottom: 1px solid var(--line);
-      background: var(--surface-2);
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--mute);
+    .float-nav {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      width: min(1120px, calc(100vw - 28px));
+      z-index: 48;
+      transform: translate(-50%, -140%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform .65s var(--spring), opacity .35s var(--out);
     }
-    .ticker-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      min-height: 38px;
-      overflow-x: auto;
-      scrollbar-width: none;
+    .float-nav.vis {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      pointer-events: auto;
     }
-    .ticker-inner::-webkit-scrollbar { display: none; }
-    .sessions { display: flex; align-items: center; gap: 18px; white-space: nowrap; }
-    .sess { display: inline-flex; align-items: center; gap: 6px; }
-    .sess-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--mute-2); }
-    .sess.open .sess-dot { background: var(--ok); box-shadow: 0 0 8px rgba(46, 229, 157, .65); }
-    .sess.open .sess-name { color: var(--ink); font-weight: 600; }
-    .sess-state { color: var(--mute-2); font-size: 10.5px; }
-    .sess.open .sess-state { color: var(--ok); }
-    .ticker-right { display: flex; align-items: center; gap: 16px; white-space: nowrap; }
-    .live-pill { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); }
-    .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); position: relative; }
-    .pulse::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 1px solid var(--ok); animation: ping 2s cubic-bezier(0, 0, .2, 1) infinite; }
-    @keyframes ping { 75%, 100% { transform: scale(2); opacity: 0; } }
-
-    /* Sticky Desk Navigation */
-    .desk-nav-wrap {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(244, 241, 234, .88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--line);
+    body.fc .float-nav {
+      transform: translate(-50%, -140%);
+      opacity: 0;
+      pointer-events: none;
     }
     .desk-nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 64px;
-      gap: 18px;
+      height: 56px;
+      padding: 0 10px 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: rgba(251, 250, 246, .88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 16px 40px -12px rgba(20, 16, 10, .2);
+      gap: 14px;
     }
-    .brand { display: inline-flex; align-items: center; gap: 11px; min-width: 0; }
-    .brand-mark { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line-strong); overflow: hidden; flex-shrink: 0; background: var(--surface); }
+    .brand { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-mark { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line-strong); overflow: hidden; flex-shrink: 0; background: var(--surface); }
     .brand-mark img { width: 100%; height: 100%; object-fit: cover; }
-    .brand-text { display: flex; flex-direction: column; line-height: 1.05; }
-    .brand-name { font-family: var(--font-display); font-weight: 800; font-size: 19px; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
-    .brand-sub { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .14em; color: var(--mute); text-transform: uppercase; white-space: nowrap; }
+    .brand-name { font-family: var(--font-title); font-weight: 700; font-size: 15px; letter-spacing: -.02em; white-space: nowrap; }
 
-    .nav-links { display: flex; align-items: center; gap: 22px; }
-    .nav-links a { font-size: 13.5px; font-weight: 500; color: var(--mute); white-space: nowrap; transition: color .18s ease; }
-    .nav-links a:hover { color: var(--ink); }
-    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .nav-links { display: flex; align-items: center; gap: 6px; }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--mute);
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: color .2s ease, background .2s ease;
+    }
+    .nav-links a:hover { color: var(--ink); background: var(--blue-soft); }
+    .nav-actions { display: flex; align-items: center; gap: 6px; }
 
     .btn {
       display: inline-flex;
@@ -532,12 +540,12 @@
       font-size: 13.5px;
       cursor: pointer;
       white-space: nowrap;
-      transition: transform .2s var(--spring), background .18s ease, border-color .18s ease;
+      transition: transform .25s var(--spring), background .2s ease, border-color .2s ease;
     }
-    .btn:hover { transform: translateY(-1px); }
+    .btn:hover { transform: translateY(-2px); }
     .btn.o { background: transparent; border-color: var(--line-strong); color: var(--ink); }
     .btn.o:hover { background: var(--blue-soft); }
-    .btn.sm { padding: 7px 14px; font-size: 12.5px; }
+    .btn.sm { padding: 7px 14px; font-size: 12.5px; height: 36px; }
 
     .menu-btn {
       display: none;
@@ -550,90 +558,162 @@
       justify-content: center;
       cursor: pointer;
     }
-    .mobile-menu { display: none; border-top: 1px solid var(--line); background: var(--surface); padding: 14px 24px 18px; }
-    .mobile-menu.open { display: flex; flex-direction: column; gap: 10px; }
+    .mobile-menu {
+      display: none;
+      margin-top: 8px;
+      border-radius: 20px;
+      border: 1px solid var(--line-strong);
+      background: rgba(251, 250, 246, .95);
+      backdrop-filter: blur(18px);
+      padding: 12px 18px 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .2);
+    }
+    .mobile-menu.open { display: flex; flex-direction: column; gap: 8px; }
     .mobile-menu a.link { padding: 8px 0; border-bottom: 1px solid var(--line); font-weight: 500; }
 
-    /* Sections */
-    .sec { padding: 76px 0; border-bottom: 1px solid var(--line); }
-    .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 32px; flex-wrap: wrap; }
-    .sec-kicker { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--blue-bright); margin-bottom: 8px; }
-    .sec-title { font-family: var(--font-title); font-weight: 600; font-size: clamp(28px, 3.8vw, 46px); line-height: 1.04; letter-spacing: -.035em; }
-    .sec-desc { max-width: 440px; font-size: 14.5px; color: var(--mute); }
-
-    /* Terminal Preview */
-    .desk-overview {
-      display: grid;
-      grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
-      gap: 24px;
-      margin-bottom: 24px;
-      align-items: stretch;
-    }
-    .overview-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 22px;
-    }
-    .overview-card h3 {
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: clamp(36px, 4.4vw, 54px);
-      line-height: .94;
-      text-transform: uppercase;
-      letter-spacing: -.01em;
-    }
-    .overview-card h3 .accent { color: var(--blue-bright); font-style: italic; }
-    .overview-metrics {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* ============================================================
+       LIVE SESSION STRIP
+       ============================================================ */
+    .ticker-bar {
       border-top: 1px solid var(--line);
-      padding-top: 18px;
-      gap: 14px;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--mute);
     }
-    .metric-val { font-family: var(--font-mono); font-size: 20px; font-weight: 700; line-height: 1.2; }
-    .metric-lbl { font-size: 12px; color: var(--mute); margin-top: 3px; }
+    .ticker-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 44px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .ticker-inner::-webkit-scrollbar { display: none; }
+    .sessions { display: flex; align-items: center; gap: 20px; white-space: nowrap; }
+    .sess { display: inline-flex; align-items: center; gap: 6px; }
+    .sess-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--mute-2); }
+    .sess.open .sess-dot { background: var(--ok); box-shadow: 0 0 8px rgba(46, 229, 157, .65); }
+    .sess.open .sess-name { color: var(--ink); font-weight: 600; }
+    .sess-state { color: var(--mute-2); font-size: 10.5px; }
+    .sess.open .sess-state { color: var(--ok); }
+    .ticker-right { display: flex; align-items: center; gap: 16px; white-space: nowrap; }
+    .live-pill { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); }
+    .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); position: relative; }
+    .pulse::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 1px solid var(--ok); animation: ping 2s cubic-bezier(0, 0, .2, 1) infinite; }
+    @keyframes ping { 75%, 100% { transform: scale(2); opacity: 0; } }
 
+    /* ============================================================
+       SHARED KINETIC 3D TILT, SPECULAR SHEEN & MASKED HEADINGS
+       ============================================================ */
+    .sec { padding: 88px 0; border-bottom: 1px solid var(--line); position: relative; }
+    .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 38px; flex-wrap: wrap; }
+    .sec-kicker { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--blue-bright); margin-bottom: 10px; }
+    .sec-title { font-family: var(--font-title); font-weight: 600; font-size: clamp(32px, 4.2vw, 56px); line-height: .98; letter-spacing: -.04em; }
+    .sec-title .ln > span { display: block; transform: translateY(108%); transition: transform .85s var(--out); }
+    .sec-title.in .ln > span { transform: none; }
+    .sec-title .ln:nth-child(2) > span { transition-delay: .09s; }
+    .sec-desc { max-width: 420px; font-size: 15px; color: var(--mute); }
+
+    /* 3D Tiltable Physical Surface */
+    .t3d-wrap { perspective: 1100px; }
+    .t3d {
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(var(--tz, 0px));
+      transition: transform .45s var(--out), border-color .25s ease, box-shadow .35s var(--out);
+      will-change: transform;
+      overflow: hidden;
+    }
+    .t3d::after {
+      content: "";
+      position: absolute;
+      inset: -25%;
+      pointer-events: none;
+      z-index: 4;
+      background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, .26) 49%, transparent 64%);
+      mix-blend-mode: soft-light;
+      transform: translateX(var(--gx, -40%));
+      transition: transform .45s var(--out), opacity .3s ease;
+      opacity: var(--sh-op, 0);
+    }
+
+    /* Staggered spring reveal */
+    .reveal { opacity: 0; transform: translateY(24px) scale(.97); transition: opacity .7s var(--out), transform .75s var(--spring); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* ============================================================
+       SECTION 01: INTERACTIVE DESK DECK & MORPHING TERMINAL
+       ============================================================ */
+    .desk-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+      gap: 28px;
+      align-items: center;
+    }
+
+    /* Left: Morphing 3D Chart Terminal */
     .terminal {
       background: var(--surface);
       border: 1px solid var(--line-strong);
-      border-radius: 16px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      border-radius: 20px;
+      box-shadow: 0 24px 60px -24px rgba(0, 0, 0, .45);
     }
     .term-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 12px 16px;
+      padding: 13px 16px;
       border-bottom: 1px solid var(--line);
       flex-wrap: wrap;
     }
-    .pair-tabs { display: flex; align-items: center; gap: 4px; }
-    .pair-btn {
+    .slide-tabs {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+    }
+    .slide-ind {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 3px;
+      border-radius: 999px;
+      background: var(--ink);
+      transition: transform .42s var(--spring), width .42s var(--spring);
+      z-index: 0;
+    }
+    body.dark .slide-ind { background: var(--blue); }
+    .slide-tabs button {
+      position: relative;
+      z-index: 1;
+      border: 0;
       background: transparent;
-      border: 1px solid transparent;
       color: var(--mute);
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
       cursor: pointer;
+      transition: color .25s ease;
+      white-space: nowrap;
     }
-    .pair-btn:hover { color: var(--ink); }
-    .pair-btn.active { background: var(--blue-soft); border-color: var(--line-strong); color: var(--ink); }
+    .slide-tabs button.active { color: var(--paper); }
+    body.dark .slide-tabs button.active { color: #fff; }
+
     .term-price { display: flex; align-items: baseline; gap: 10px; font-family: var(--font-mono); }
     .term-price strong { font-size: 17px; }
     .term-delta { font-size: 12px; font-weight: 600; color: var(--ok); }
     .term-delta.down { color: var(--danger); }
-    .term-canvas-wrap { position: relative; height: 240px; width: 100%; cursor: crosshair; }
+    .term-canvas-wrap { position: relative; height: 255px; width: 100%; cursor: crosshair; }
     #desk-canvas { width: 100%; height: 100%; display: block; }
     .term-hud {
       position: absolute;
@@ -648,81 +728,184 @@
       pointer-events: none;
     }
     .term-hud b { color: var(--ink); font-weight: 600; }
-    .term-foot {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-top: 1px solid var(--line);
-    }
-    .term-stat { padding: 11px 16px; border-right: 1px solid var(--line); }
+    .term-foot { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+    .term-stat { padding: 12px 16px; border-right: 1px solid var(--line); }
     .term-stat:last-child { border-right: 0; }
     .term-stat-k { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--mute); }
     .term-stat-v { font-family: var(--font-mono); font-size: 12.5px; font-weight: 600; margin-top: 3px; }
 
-    /* Bento Desk Grid */
-    .desk-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
-    .desk-cell {
-      background: var(--surface);
+    /* Right: Interactive 3D Stacked Desk Deck */
+    .deck-col { display: flex; flex-direction: column; gap: 16px; }
+    .deck-nav-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .dk-pill {
+      height: 32px;
+      padding: 0 13px;
+      border-radius: 999px;
       border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 24px;
+      background: var(--surface);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--mute);
+      cursor: pointer;
+      transition: all .3s var(--spring);
+    }
+    .dk-pill:hover { border-color: var(--line-strong); color: var(--ink); }
+    .dk-pill.on { background: var(--ink); color: var(--paper); border-color: var(--ink); transform: scale(1.03); }
+    body.dark .dk-pill.on { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+    .deck-stage {
+      position: relative;
+      height: 326px;
+      perspective: 1400px;
+      touch-action: pan-y;
+    }
+    .dcard {
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      padding: 26px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 18px;
-      transition: border-color .2s ease, transform .2s ease;
+      cursor: grab;
+      transform-style: preserve-3d;
+      transition: transform .65s var(--spring), opacity .45s var(--out), box-shadow .4s ease;
+      box-shadow: 0 22px 50px -22px rgba(0, 0, 0, .45);
+      user-select: none;
+      overflow: hidden;
     }
-    .desk-cell:hover { border-color: var(--line-strong); transform: translateY(-2px); }
-    .span-7 { grid-column: span 7; }
-    .span-5 { grid-column: span 5; }
-    .cell-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .dcard:active { cursor: grabbing; }
+    .dcard::after {
+      content: "";
+      position: absolute;
+      inset: -25%;
+      pointer-events: none;
+      background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, .24) 49%, transparent 64%);
+      mix-blend-mode: soft-light;
+      transform: translateX(var(--gx, -40%));
+      transition: transform .4s var(--out);
+    }
+    .dcard-stripe {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: var(--blue);
+    }
+    .cell-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-left: 8px; }
     .cell-idx { font-family: var(--font-mono); font-size: 11px; color: var(--blue-bright); letter-spacing: .12em; }
     .cell-tag { font-family: var(--font-mono); font-size: 11px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--mute); }
-    .desk-cell h3 { font-family: var(--font-title); font-size: 21px; font-weight: 600; letter-spacing: -.02em; margin-top: 8px; }
-    .desk-cell p { font-size: 14px; color: var(--mute); line-height: 1.6; margin-top: 6px; }
-    .cell-meta { border-top: 1px solid var(--line); padding-top: 12px; display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--mute); }
-    .cell-meta b { color: var(--ink); font-weight: 600; }
+    .dcard-body { padding-left: 8px; }
+    .dcard-body h3 { font-family: var(--font-title); font-size: 26px; font-weight: 600; letter-spacing: -.03em; line-height: 1.08; }
+    .dcard-body p { font-size: 14.5px; color: var(--mute); line-height: 1.58; margin-top: 10px; }
+    .dcard-foot { padding-left: 8px; border-top: 1px solid var(--line); padding-top: 13px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12.5px; color: var(--mute); }
+    .dcard-foot b { color: var(--ink); font-weight: 600; }
 
-    .p2p-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-    .p2p-step { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px; font-size: 12.5px; line-height: 1.45; }
-    .p2p-step span { display: block; font-family: var(--font-mono); font-size: 10.5px; color: var(--ok); margin-bottom: 4px; }
+    .deck-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .deck-arrows { display: flex; gap: 8px; }
+    .deck-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform .25s var(--spring), border-color .2s ease;
+    }
+    .deck-btn:hover { transform: scale(1.08); border-color: var(--blue-bright); }
+    .deck-hint { font-family: var(--font-mono); font-size: 11px; color: var(--mute); }
 
-    /* Prop Firm Vault */
-    .vault-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
-    .size-picker { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); flex-wrap: wrap; }
-    .size-lbl { font-family: var(--font-mono); font-size: 11px; color: var(--mute); padding: 0 10px; text-transform: uppercase; letter-spacing: .06em; }
-    .size-btn { background: transparent; border: 1px solid transparent; color: var(--mute); font-family: var(--font-mono); font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
-    .size-btn.active { background: var(--ink); color: var(--paper); }
+    /* Interactive P2P Spring Rail */
+    .p2p-rail-card {
+      margin-top: 32px;
+      border-radius: 20px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      padding: 26px 28px;
+    }
+    .p2p-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+    .p2p-head h3 { font-family: var(--font-title); font-size: 22px; font-weight: 600; letter-spacing: -.025em; }
+    .p2p-track {
+      position: relative;
+      height: 3px;
+      background: var(--line);
+      border-radius: 99px;
+      margin: 0 12px 20px;
+    }
+    .p2p-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 33.33%;
+      border-radius: 99px;
+      background: var(--ok);
+      transition: width .55s var(--spring);
+    }
+    .p2p-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .p2p-step {
+      text-align: left;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px 16px;
+      cursor: pointer;
+      transition: transform .35s var(--spring), border-color .2s ease, background .2s ease;
+    }
+    .p2p-step:hover, .p2p-step.on { transform: translateY(-4px); border-color: var(--ok); }
+    .p2p-step span { display: block; font-family: var(--font-mono); font-size: 10.5px; color: var(--ok); margin-bottom: 5px; letter-spacing: .08em; }
+    .p2p-step strong { display: block; font-family: var(--font-title); font-size: 15.5px; font-weight: 600; }
+    .p2p-step small { display: block; color: var(--mute); font-size: 12.5px; margin-top: 4px; line-height: 1.45; }
 
+    /* ============================================================
+       SECTION 02: 3D PROP FIRM PASSES
+       ============================================================ */
+    .vault-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 26px; }
     .search-box { width: 280px; max-width: 100%; }
     .search-box input {
       width: 100%;
-      padding: 10px 14px;
+      height: 40px;
+      padding: 0 16px;
       border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--line);
       color: var(--ink);
       font-size: 13.5px;
       outline: none;
+      transition: border-color .2s ease, box-shadow .2s ease;
     }
-    .search-box input:focus { border-color: var(--blue-bright); }
+    .search-box input:focus { border-color: var(--blue-bright); box-shadow: 0 0 0 3px var(--blue-soft); }
 
-    .firms-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .firms-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
     .firm-card {
       background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 20px;
+      border: 1px solid var(--line-strong);
+      border-radius: 18px;
+      padding: 22px 22px 20px 25px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 16px;
-      transition: border-color .2s ease, transform .2s ease;
+      box-shadow: 0 18px 40px -24px rgba(0, 0, 0, .4);
     }
-    .firm-card:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+    .firm-spine {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: var(--pass-col, var(--blue));
+    }
     .firm-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-    .firm-name { font-family: var(--font-title); font-size: 19px; font-weight: 600; letter-spacing: -.02em; }
-    .firm-disc { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--ok); background: var(--ok-soft); padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
-    .firm-est { font-size: 13px; color: var(--mute); margin-top: 6px; }
+    .firm-name { font-family: var(--font-title); font-size: 20px; font-weight: 600; letter-spacing: -.025em; }
+    .firm-disc { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--ok); background: var(--ok-soft); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+    .firm-est { font-size: 13px; color: var(--mute); margin-top: 8px; }
     .firm-est b { color: var(--ink); }
 
     .code-btn {
@@ -730,66 +913,70 @@
       align-items: center;
       justify-content: space-between;
       width: 100%;
-      padding: 10px 14px;
-      border-radius: 10px;
+      padding: 11px 14px;
+      border-radius: 12px;
       border: 1px dashed var(--line-strong);
       background: var(--surface-2);
       cursor: pointer;
-      transition: border-color .18s ease;
+      transition: transform .25s var(--spring), border-color .18s ease;
     }
-    .code-btn:hover { border-color: var(--blue-bright); }
+    .code-btn:hover { border-color: var(--blue-bright); transform: scale(1.015); }
+    .code-btn:active { transform: scale(.98); }
     .code-val { font-family: var(--font-mono); font-size: 15px; font-weight: 700; letter-spacing: .04em; }
     .code-hint { font-family: var(--font-mono); font-size: 11px; color: var(--blue-bright); text-transform: uppercase; }
     .firm-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12.5px; color: var(--mute); }
     .firm-link { font-weight: 600; color: var(--ink); }
     .firm-link:hover { text-decoration: underline; }
+    .book-jump { background: none; border: 0; padding: 0; font-family: var(--font-mono); font-size: 11px; color: var(--blue-bright); cursor: pointer; }
+    .book-jump:hover { text-decoration: underline; }
 
-    /* Payouts & Trades */
-    .tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
-    .tab-btn { background: transparent; border: 0; color: var(--mute); font-size: 13px; font-weight: 500; padding: 7px 15px; border-radius: 999px; cursor: pointer; }
-    .tab-btn.active { background: var(--ink); color: var(--paper); }
-
-    .posts-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    /* ============================================================
+       SECTION 03: PAYOUTS & TRADES FOLIO
+       ============================================================ */
+    .posts-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
     .post-card {
       background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 20px;
+      border: 1px solid var(--line-strong);
+      border-radius: 18px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      transition: border-color .2s ease, transform .2s ease;
+      box-shadow: 0 18px 40px -24px rgba(0, 0, 0, .4);
     }
-    .post-card:hover { border-color: var(--line-strong); transform: translateY(-2px); }
     .post-meta { display: flex; align-items: center; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; color: var(--mute); }
     .post-kind { text-transform: uppercase; letter-spacing: .1em; color: var(--blue-bright); font-weight: 600; }
-    .post-amt { font-family: var(--font-mono); font-size: 22px; font-weight: 700; color: var(--ok); }
-    .post-title { font-family: var(--font-title); font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
+    .post-amt { font-family: var(--font-mono); font-size: 24px; font-weight: 700; color: var(--ok); }
+    .post-title { font-family: var(--font-title); font-size: 19px; font-weight: 600; letter-spacing: -.02em; }
     .post-detail { font-size: 13.5px; color: var(--mute); line-height: 1.55; }
-    .post-img-btn { padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface-2); cursor: zoom-in; margin-top: auto; }
-    .post-img-btn img { width: 100%; height: 170px; object-fit: cover; }
+    .post-img-btn { padding: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface-2); cursor: zoom-in; margin-top: auto; }
+    .post-img-btn img { width: 100%; height: 170px; object-fit: cover; transition: transform .45s var(--out); }
+    .post-img-btn:hover img { transform: scale(1.04); }
 
-    .empty-box { background: var(--surface); border: 1px dashed var(--line-strong); border-radius: 16px; padding: 34px 24px; text-align: center; color: var(--mute); }
+    .empty-box { background: var(--surface); border: 1px dashed var(--line-strong); border-radius: 18px; padding: 36px 24px; text-align: center; color: var(--mute); }
     .empty-box p { margin-bottom: 14px; }
 
-    /* Closing CTA & Footer */
-    .cta-band { padding: 72px 0; border-bottom: 1px solid var(--line); }
+    /* ============================================================
+       CLOSING CTA & FOOTER
+       ============================================================ */
+    .cta-band { padding: 80px 0; border-bottom: 1px solid var(--line); }
     .cta-box {
       background: var(--surface);
       border: 1px solid var(--line-strong);
-      border-radius: 20px;
-      padding: 38px 34px;
+      border-radius: 22px;
+      padding: 42px 36px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 24px;
       flex-wrap: wrap;
+      box-shadow: 0 24px 60px -28px rgba(0, 0, 0, .45);
     }
-    .cta-box h2 { font-family: var(--font-title); font-size: clamp(26px, 3.2vw, 38px); font-weight: 600; letter-spacing: -.03em; }
+    .cta-box h2 { font-family: var(--font-title); font-size: clamp(28px, 3.4vw, 42px); font-weight: 600; letter-spacing: -.035em; line-height: 1.04; }
     .cta-box p { color: var(--mute); max-width: 500px; margin-top: 8px; }
     .cta-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
-    footer { padding: 40px 0 54px; color: var(--mute); font-size: 13px; }
+    footer { padding: 42px 0 56px; color: var(--mute); font-size: 13px; }
     .foot-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding-bottom: 22px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
     .foot-links { display: flex; flex-wrap: wrap; gap: 18px; font-weight: 500; }
     .foot-links a:hover { color: var(--ink); }
@@ -802,11 +989,7 @@
     .lightbox-bar { display: flex; align-items: center; justify-content: space-between; color: #fff; font-size: 14px; }
     .lightbox img { max-height: 80vh; width: auto; max-width: 100%; margin: 0 auto; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .18); }
 
-    /* Scroll Reveal */
-    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s var(--out), transform .6s var(--out); }
-    .reveal.in { opacity: 1; transform: none; }
-
-    /* Dark Mode Overrides for Hero & Components */
+    /* Dark Mode Overrides */
     body.dark .sb, body.dark .pill, body.dark .seg, body.dark .scroll-cue {
       background: rgba(11, 15, 22, .86);
       border-color: rgba(214, 228, 250, .2);
@@ -839,15 +1022,13 @@
     body.dark #panel .note { color: #c5d0e0; }
     body.dark .btns .ok { background: var(--ok-soft); color: var(--ok); border-color: var(--ok); }
     body.dark .rb { background: rgba(11, 15, 22, .9); color: var(--ink); border: 1px solid rgba(214, 228, 250, .22); backdrop-filter: blur(12px); }
-    body.dark .desk-nav-wrap { background: rgba(6, 8, 11, .84); }
+    body.dark .desk-nav, body.dark .mobile-menu { background: rgba(11, 15, 22, .88); box-shadow: 0 20px 50px rgba(0, 0, 0, .6); }
     body.dark .btn:not(.o) { background: var(--blue); border-color: var(--blue); color: #fff; }
     body.dark .btn:not(.o):hover { background: #3b86ff; border-color: #3b86ff; }
-    body.dark .size-btn.active, body.dark .tab-btn.active { background: var(--blue); color: #fff; }
 
     /* Responsive */
     @media (max-width: 980px) {
-      .desk-overview { grid-template-columns: 1fr; }
-      .span-7, .span-5 { grid-column: span 12; }
+      .desk-stage { grid-template-columns: 1fr; }
       .firms-grid, .posts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
@@ -876,12 +1057,13 @@
       .firms-grid, .posts-grid, .p2p-steps, .term-foot { grid-template-columns: 1fr; }
       .term-stat { border-right: 0; border-bottom: 1px solid var(--line); }
       .term-stat:last-child { border-bottom: 0; }
-      .sec { padding: 54px 0; }
+      .sec { padding: 58px 0; }
+      .deck-stage { height: 340px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       * { transition: none !important; }
-      h1 .ln > span { animation: none; transform: none; }
+      h1 .ln > span, .sec-title .ln > span { animation: none; transform: none; }
       .reveal { opacity: 1; transform: none; }
     }
   </style>
@@ -897,7 +1079,7 @@
       <div class="cnt" id="cnt"></div>
       <div>
         <a class="wm" id="wm" href="#hero-wrap">
-          <img id="lg" src="/api/logo" alt="">
+          <img id="lg" src="/assets/logo.png" alt="TCFX" onerror="this.onerror=null;this.src='/assets/logo.png'">
           <span id="wmt">Trader<br>Capital FX</span>
         </a>
         <div class="sw">
@@ -950,46 +1132,28 @@
     <button class="rb" id="nx" type="button" aria-label="Next">&rarr;</button>
   </section>
 
-  <!-- ============================================================
-       LIVE MARKET SESSION TICKER
-       ============================================================ -->
-  <div class="ticker-bar" id="ticker" aria-label="Market sessions and community status">
-    <div class="w ticker-inner">
-      <div class="sessions" id="sessions-bar"></div>
-      <div class="ticker-right">
-        <span class="live-pill"><span class="pulse" aria-hidden="true"></span><span id="online-pill">Discord Online</span></span>
-        <span id="utc-clock">00:00:00 UTC</span>
+  <!-- Floating Glass Pill Nav (springs in when scrolled past hero) -->
+  <div class="float-nav" id="float-nav">
+    <nav class="desk-nav" aria-label="Site navigation">
+      <a href="#hero-wrap" class="brand">
+        <span class="brand-mark"><img id="lg2" src="/assets/logo.png" alt="Trader Capital FX" onerror="this.onerror=null;this.src='/assets/logo.png'"></span>
+        <span class="brand-name" id="nav-brand">Trader Capital FX</span>
+      </a>
+      <div class="nav-links">
+        <a href="#hero-wrap">3D Room</a>
+        <a href="#desk">Inside the Desk</a>
+        <a href="#codes">Prop Codes</a>
+        <a href="#results">Payouts &amp; Trades</a>
+        <a href="#p2p">P2P Desk</a>
       </div>
-    </div>
-  </div>
-
-  <!-- Sticky Desk Navigation -->
-  <div class="desk-nav-wrap">
-    <div class="w">
-      <nav class="desk-nav" aria-label="Site navigation">
-        <a href="#hero-wrap" class="brand">
-          <span class="brand-mark"><img id="lg2" src="/api/logo" alt="Trader Capital FX"></span>
-          <span class="brand-text">
-            <span class="brand-name" id="nav-brand">Trader Capital FX</span>
-            <span class="brand-sub">Trade &middot; Grow &middot; Conquer</span>
-          </span>
-        </a>
-        <div class="nav-links">
-          <a href="#hero-wrap">3D Room</a>
-          <a href="#desk">Inside the Desk</a>
-          <a href="#codes">Prop Codes</a>
-          <a href="#results">Payouts &amp; Trades</a>
-          <a href="#p2p">P2P Desk</a>
-        </div>
-        <div class="nav-actions">
-          <button class="btn sm o" id="thb2" type="button" aria-label="Toggle theme">Theme</button>
-          <a class="btn sm" data-l="discord" target="_blank" rel="noopener">Join Discord</a>
-          <button class="menu-btn" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-          </button>
-        </div>
-      </nav>
-    </div>
+      <div class="nav-actions">
+        <button class="btn sm o" id="thb2" type="button" aria-label="Toggle theme">Theme</button>
+        <a class="btn sm" data-l="discord" target="_blank" rel="noopener">Join Discord</a>
+        <button class="menu-btn" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
     <div class="mobile-menu" id="mobile-menu">
       <a class="link" href="#hero-wrap">3D Room</a>
       <a class="link" href="#desk">Inside the Desk</a>
@@ -1001,177 +1165,151 @@
   </div>
 
   <!-- ============================================================
-       SECTION 01: INSIDE THE DESK + LIVE CHART TERMINAL
+       LIVE MARKET SESSION STRIP
+       ============================================================ -->
+  <div class="ticker-bar" id="ticker" aria-label="Market sessions and community status">
+    <div class="w ticker-inner">
+      <div class="sessions" id="sessions-bar"></div>
+      <div class="ticker-right">
+        <span class="live-pill"><span class="pulse" aria-hidden="true"></span><span id="online-pill">Discord Online</span></span>
+        <span id="utc-clock">00:00:00 UTC</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SECTION 01: KINETIC DESK DECK + MORPHING CHART TERMINAL
        ============================================================ -->
   <section class="sec" id="desk">
     <div class="w">
-      <div class="sec-head reveal">
+      <div class="sec-head">
         <div>
           <div class="sec-kicker">01 / Community Architecture</div>
-          <h2 class="sec-title">Built for traders who show up daily</h2>
+          <h2 class="sec-title reveal-title">
+            <span class="ln"><span>Built for traders</span></span>
+            <span class="ln"><span>who show up daily.</span></span>
+          </h2>
         </div>
-        <p class="sec-desc">No paid signal upsells. Every core desk channel—market bias, prop firm discounts, giveaways, and P2P—lives inside one Discord.</p>
+        <p class="sec-desc">Flick through the 3D desk deck or inspect live session price structure—every core channel is free inside Discord.</p>
       </div>
 
-      <div class="desk-overview reveal">
-        <div class="overview-card">
-          <div>
-            <div class="sec-kicker">Live Desk Intelligence</div>
-            <h3>Trade.<br>Grow.<br><span class="accent">Conquer.</span></h3>
-            <p style="color:var(--mute);margin-top:14px;">Pre-session FX, Gold, and US Index setups, verified evaluation discounts, funded account giveaways, and structured Crypto-to-INR P2P settlements.</p>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;">
-              <a class="btn" data-l="discord" target="_blank" rel="noopener">Enter the Discord</a>
-              <a class="btn o" href="#codes">Browse Prop Codes</a>
+      <div class="desk-stage reveal">
+        <!-- Left: 3D Tilt + Spring-Morphing Candlestick Terminal -->
+        <div class="t3d-wrap">
+          <div class="terminal t3d" data-tilt aria-label="Interactive market session preview">
+            <div class="term-head">
+              <div class="slide-tabs" id="pair-tabs" role="tablist" aria-label="Select instrument">
+                <span class="slide-ind"></span>
+                <button type="button" class="active" data-pair="XAUUSD">XAUUSD</button>
+                <button type="button" data-pair="EURUSD">EURUSD</button>
+                <button type="button" data-pair="NAS100">NAS100</button>
+                <button type="button" data-pair="BTCUSD">BTCUSD</button>
+              </div>
+              <div class="term-price">
+                <strong id="term-last">--</strong>
+                <span class="term-delta" id="term-delta">+0.00%</span>
+              </div>
             </div>
-          </div>
-          <div class="overview-metrics">
-            <div>
-              <div class="metric-val" id="m-mem">--</div>
-              <div class="metric-lbl">Discord members</div>
+            <div class="term-canvas-wrap" id="term-wrap">
+              <canvas id="desk-canvas"></canvas>
+              <div class="term-hud">
+                <span>O <b id="hud-o">--</b></span>
+                <span>H <b id="hud-h">--</b></span>
+                <span>L <b id="hud-l">--</b></span>
+                <span>C <b id="hud-c">--</b></span>
+              </div>
             </div>
-            <div>
-              <div class="metric-val" id="m-online">--</div>
-              <div class="metric-lbl">Online right now</div>
-            </div>
-            <div>
-              <div class="metric-val" id="m-firms">--</div>
-              <div class="metric-lbl">Active firm codes</div>
+            <div class="term-foot">
+              <div class="term-stat">
+                <div class="term-stat-k">Key Bias</div>
+                <div class="term-stat-v" id="term-bias">London Liquidity Sweep</div>
+              </div>
+              <div class="term-stat">
+                <div class="term-stat-k">Session High / Low</div>
+                <div class="term-stat-v" id="term-range">--</div>
+              </div>
+              <div class="term-stat">
+                <div class="term-stat-k">Desk Access</div>
+                <div class="term-stat-v" style="color:var(--ok);">Free in Discord</div>
+              </div>
             </div>
           </div>
         </div>
 
-        <div class="terminal" aria-label="Interactive market session preview">
-          <div class="term-head">
-            <div class="pair-tabs" role="tablist" aria-label="Select instrument">
-              <button type="button" class="pair-btn active" data-pair="XAUUSD">XAUUSD</button>
-              <button type="button" class="pair-btn" data-pair="EURUSD">EURUSD</button>
-              <button type="button" class="pair-btn" data-pair="NAS100">NAS100</button>
-              <button type="button" class="pair-btn" data-pair="BTCUSD">BTCUSD</button>
-            </div>
-            <div class="term-price">
-              <strong id="term-last">--</strong>
-              <span class="term-delta" id="term-delta">+0.00%</span>
-            </div>
+        <!-- Right: Interactive 3D Stacked Desk Deck -->
+        <div class="deck-col">
+          <div class="deck-nav-pills" id="deck-pills">
+            <button type="button" class="dk-pill on" data-dk="0">01 Breakdowns</button>
+            <button type="button" class="dk-pill" data-dk="1">02 Prop Codes</button>
+            <button type="button" class="dk-pill" data-dk="2">03 Giveaways</button>
+            <button type="button" class="dk-pill" data-dk="3">04 P2P Desk</button>
           </div>
-          <div class="term-canvas-wrap" id="term-wrap">
-            <canvas id="desk-canvas"></canvas>
-            <div class="term-hud">
-              <span>O <b id="hud-o">--</b></span>
-              <span>H <b id="hud-h">--</b></span>
-              <span>L <b id="hud-l">--</b></span>
-              <span>C <b id="hud-c">--</b></span>
-            </div>
-          </div>
-          <div class="term-foot">
-            <div class="term-stat">
-              <div class="term-stat-k">Key Bias</div>
-              <div class="term-stat-v" id="term-bias">London Liquidity Sweep</div>
-            </div>
-            <div class="term-stat">
-              <div class="term-stat-k">Session High / Low</div>
-              <div class="term-stat-v" id="term-range">--</div>
-            </div>
-            <div class="term-stat">
-              <div class="term-stat-k">Desk Access</div>
-              <div class="term-stat-v" style="color:var(--ok);">Free in Discord</div>
+          <div class="deck-stage" id="deck-stage"></div>
+          <div class="deck-controls">
+            <span class="deck-hint">Drag card or click to cycle</span>
+            <div class="deck-arrows">
+              <button type="button" class="deck-btn" id="dk-prev" aria-label="Previous desk card">&larr;</button>
+              <button type="button" class="deck-btn" id="dk-next" aria-label="Next desk card">&rarr;</button>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="desk-grid reveal">
-        <article class="desk-cell span-7">
+      <!-- Interactive 3-Step P2P Spring Rail -->
+      <div class="p2p-rail-card reveal" id="p2p">
+        <div class="p2p-head">
           <div>
-            <div class="cell-top">
-              <span class="cell-idx">01 // MARKET BREAKDOWNS</span>
-              <span class="cell-tag">Free Access</span>
-            </div>
-            <h3>Pre-Session Analysis &amp; Execution Maps</h3>
-            <p>Daily directional bias, higher-timeframe liquidity draws, and invalidation zones shared ahead of London and New York open across FX majors, Gold, and US Indices.</p>
+            <div class="sec-kicker" style="margin-bottom:4px;">Server Liquidity Desk // Crypto &harr; INR</div>
+            <h3>Trusted P2P inside the Discord</h3>
           </div>
-          <div class="cell-meta">
-            <div><span>Instruments:</span> <b>XAUUSD &middot; EURUSD &middot; GBPUSD &middot; NAS100</b></div>
-            <div><span>Schedule:</span> <b>Daily Pre-Market</b></div>
-          </div>
-        </article>
-
-        <article class="desk-cell span-5">
-          <div>
-            <div class="cell-top">
-              <span class="cell-idx">02 // PROP INTELLIGENCE</span>
-              <span class="cell-tag">Verified Codes</span>
-            </div>
-            <h3>Discounted Evaluations</h3>
-            <p>Vetted prop firm partner codes maintained in one live vault so you never waste time testing expired coupons at checkout.</p>
-          </div>
-          <div class="cell-meta">
-            <div><span>Status:</span> <b>Maintained by Admin Desk</b></div>
-          </div>
-        </article>
-
-        <article class="desk-cell span-5">
-          <div>
-            <div class="cell-top">
-              <span class="cell-idx">03 // COMMUNITY DROPS</span>
-              <span class="cell-tag">Recurring</span>
-            </div>
-            <h3>Regular Giveaways</h3>
-            <p>Active server giveaways for funded evaluation accounts and community rewards—open to members directly inside Discord.</p>
-          </div>
-          <div class="cell-meta">
-            <div><span>Entry:</span> <b>Inside Discord Announcements</b></div>
-          </div>
-        </article>
-
-        <article class="desk-cell span-7" id="p2p">
-          <div>
-            <div class="cell-top">
-              <span class="cell-idx">04 // SERVER LIQUIDITY DESK</span>
-              <span class="cell-tag">Crypto &harr; INR</span>
-            </div>
-            <h3>Trusted P2P in the Server</h3>
-            <p>Need clean Crypto &harr; INR settlements without random marketplace risk? Use the community-verified P2P desk inside our Discord with structured ticket tracking.</p>
-          </div>
-          <div class="p2p-steps">
-            <div class="p2p-step">
-              <span>STEP 01</span>
-              Open a P2P desk ticket inside Discord
-            </div>
-            <div class="p2p-step">
-              <span>STEP 02</span>
-              Confirm rate, INR / USDT rails &amp; escrow
-            </div>
-            <div class="p2p-step">
-              <span>STEP 03</span>
-              Verified settlement &amp; logged receipt
-            </div>
-          </div>
-        </article>
+          <a class="btn sm" data-l="discord" target="_blank" rel="noopener">Open P2P Ticket</a>
+        </div>
+        <div class="p2p-track"><div class="p2p-fill" id="p2p-fill"></div></div>
+        <div class="p2p-steps" id="p2p-steps">
+          <button type="button" class="p2p-step on" data-step="1">
+            <span>STEP 01</span>
+            <strong>Open a P2P Ticket</strong>
+            <small>Start a structured settlement ticket inside the verified Discord channel.</small>
+          </button>
+          <button type="button" class="p2p-step" data-step="2">
+            <span>STEP 02</span>
+            <strong>Lock Rate &amp; Escrow</strong>
+            <small>Confirm live INR / USDT conversion rails with vetted desk counterparties.</small>
+          </button>
+          <button type="button" class="p2p-step" data-step="3">
+            <span>STEP 03</span>
+            <strong>Verified Settlement</strong>
+            <small>Complete transfer with logged receipt and zero random marketplace risk.</small>
+          </button>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ============================================================
-       SECTION 02: PROP FIRM DISCOUNT VAULT
+       SECTION 02: 3D PROP FIRM PASSES
        ============================================================ -->
   <section class="sec" id="codes">
     <div class="w">
-      <div class="sec-head reveal">
+      <div class="sec-head">
         <div>
           <div class="sec-kicker">02 / Prop Firm Vault</div>
-          <h2 class="sec-title">Prop firm discount codes</h2>
+          <h2 class="sec-title reveal-title">
+            <span class="ln"><span>Verified partner</span></span>
+            <span class="ln"><span>discount passes.</span></span>
+          </h2>
         </div>
-        <p class="sec-desc">Tap any code to copy it straight to your clipboard. Select an account tier to preview estimated savings.</p>
+        <p class="sec-desc">Hover any pass for 3D depth, tap a code to copy, or jump straight to its 3D book in the room above.</p>
       </div>
 
       <div class="vault-toolbar reveal">
-        <div class="size-picker" role="group" aria-label="Account size savings estimator">
-          <span class="size-lbl">Account tier:</span>
-          <button type="button" class="size-btn" data-size="10000" data-fee="99">$10K</button>
-          <button type="button" class="size-btn" data-size="25000" data-fee="199">$25K</button>
-          <button type="button" class="size-btn active" data-size="50000" data-fee="299">$50K</button>
-          <button type="button" class="size-btn" data-size="100000" data-fee="529">$100K</button>
-          <button type="button" class="size-btn" data-size="200000" data-fee="999">$200K</button>
+        <div class="slide-tabs" id="size-picker" role="group" aria-label="Account size savings estimator">
+          <span class="slide-ind"></span>
+          <button type="button" data-size="10000" data-fee="99">$10K</button>
+          <button type="button" data-size="25000" data-fee="199">$25K</button>
+          <button type="button" class="active" data-size="50000" data-fee="299">$50K</button>
+          <button type="button" data-size="100000" data-fee="529">$100K</button>
+          <button type="button" data-size="200000" data-fee="999">$200K</button>
         </div>
         <div class="search-box">
           <input type="search" id="firm-search" placeholder="Filter by firm or code..." aria-label="Filter prop firms">
@@ -1185,19 +1323,23 @@
   </section>
 
   <!-- ============================================================
-       SECTION 03: PAYOUTS & TRADES LEDGER
+       SECTION 03: PAYOUTS & TRADES FOLIO
        ============================================================ -->
   <section class="sec" id="results">
     <div class="w">
-      <div class="sec-head reveal">
+      <div class="sec-head">
         <div>
           <div class="sec-kicker">03 / Proof &amp; Execution</div>
-          <h2 class="sec-title">Payouts and trades</h2>
+          <h2 class="sec-title reveal-title">
+            <span class="ln"><span>Payouts and</span></span>
+            <span class="ln"><span>desk breakdowns.</span></span>
+          </h2>
         </div>
-        <div class="tabs" role="tablist" aria-label="Filter ledger posts">
-          <button type="button" class="tab-btn active" data-k="payout" role="tab" aria-selected="true">Payouts</button>
-          <button type="button" class="tab-btn" data-k="trade" role="tab" aria-selected="false">Trades</button>
-          <button type="button" class="tab-btn" data-k="all" role="tab" aria-selected="false">All Entries</button>
+        <div class="slide-tabs" id="post-tabs" role="tablist" aria-label="Filter ledger posts">
+          <span class="slide-ind"></span>
+          <button type="button" class="active" data-k="payout" role="tab" aria-selected="true">Payouts</button>
+          <button type="button" data-k="trade" role="tab" aria-selected="false">Trades</button>
+          <button type="button" data-k="all" role="tab" aria-selected="false">All Entries</button>
         </div>
       </div>
 
@@ -1208,18 +1350,20 @@
   </section>
 
   <!-- ============================================================
-       CLOSING CTA & FOOTER
+       CLOSING KINETIC CTA & FOOTER
        ============================================================ -->
   <section class="cta-band">
-    <div class="w cta-box reveal">
-      <div>
-        <div class="sec-kicker">04 / Community Access</div>
-        <h2>Ready for the next session?</h2>
-        <p>Join traders sharing daily market bias, prop firm discounts, funded payouts, and verified P2P inside Trader Capital FX.</p>
-      </div>
-      <div class="cta-actions">
-        <a class="btn" data-l="discord" target="_blank" rel="noopener">Join the Discord</a>
-        <a class="btn o" data-l="x" target="_blank" rel="noopener">Follow on X</a>
+    <div class="w t3d-wrap">
+      <div class="cta-box t3d reveal" data-tilt>
+        <div>
+          <div class="sec-kicker">04 / Community Access</div>
+          <h2>Ready for the next session?</h2>
+          <p>Join traders sharing daily market bias, prop firm discounts, funded payouts, and verified P2P inside Trader Capital FX.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn" data-l="discord" target="_blank" rel="noopener">Join the Discord</a>
+          <a class="btn o" data-l="x" target="_blank" rel="noopener">Follow on X</a>
+        </div>
       </div>
     </div>
   </section>
@@ -1228,11 +1372,8 @@
     <div class="w">
       <div class="foot-top">
         <div class="brand">
-          <span class="brand-mark"><img id="lg3" src="/api/logo" alt="Trader Capital FX"></span>
-          <span class="brand-text">
-            <span class="brand-name" id="foot-brand">Trader Capital FX</span>
-            <span class="brand-sub">Trade &middot; Grow &middot; Conquer</span>
-          </span>
+          <span class="brand-mark"><img id="lg3" src="/assets/logo.png" alt="Trader Capital FX" onerror="this.onerror=null;this.src='/assets/logo.png'"></span>
+          <span class="brand-name" id="foot-brand">Trader Capital FX</span>
         </div>
         <div class="foot-links" id="foot-links"></div>
       </div>
@@ -1267,9 +1408,9 @@
     const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
     const MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
     let theme = 'dark';
+    let chartReady = false;
     try { theme = localStorage.getItem('tcfx_theme') || 'dark'; } catch {}
 
-    let chartReady = false;
     function applyTheme(t) {
       theme = t === 'day' ? 'day' : 'dark';
       document.body.classList.toggle('dark', theme === 'dark');
@@ -1296,6 +1437,20 @@
       toast.t = setTimeout(() => t.classList.remove('on'), 1900);
     };
 
+    // Safely probe custom /api/logo before replacing reliable /assets/logo.png fallback
+    function syncLogos(v) {
+      const fallback = '/assets/logo.png';
+      const setAll = (url) => {
+        ['#lg', '#lg2', '#lg3'].forEach((id) => { const el = $(id); if (el) el.src = url; });
+        if ($('#fav')) $('#fav').href = url;
+      };
+      setAll(fallback);
+      if (typeof Image === 'undefined') return;
+      const probe = new Image();
+      probe.onload = () => { if (probe.naturalWidth > 0) setAll('/api/logo' + v); };
+      probe.src = '/api/logo' + v;
+    }
+
     function applySettings() {
       const r = document.documentElement.style;
       r.setProperty('--day-paper', S.paper || '#f4f1ea');
@@ -1309,12 +1464,7 @@
       if ($('#foot-brand')) $('#foot-brand').textContent = fullName;
 
       $('#wm').classList.toggle('nl', S.showLogo === '0');
-      const v = '?v=' + encodeURIComponent(S.logoV || '');
-      const logoSrc = '/api/logo' + v;
-      $('#lg').src = logoSrc;
-      if ($('#lg2')) $('#lg2').src = logoSrc;
-      if ($('#lg3')) $('#lg3').src = logoSrc;
-      $('#fav').href = logoSrc;
+      syncLogos('?v=' + encodeURIComponent(S.logoV || ''));
 
       $('#h1a').textContent = S.h1a;
       $('#h1b').textContent = S.h1b;
@@ -1338,12 +1488,8 @@
       if (j) j.style.display = S.showJoin === '0' || !S.discord ? 'none' : '';
 
       const lk = [
-        ['Discord', S.discord],
-        ['Instagram', S.ig],
-        ['X', S.x],
-        ['YouTube', S.yt],
-        ['TikTok', S.tt],
-        ['Telegram', S.tg]
+        ['Discord', S.discord], ['Instagram', S.ig], ['X', S.x],
+        ['YouTube', S.yt], ['TikTok', S.tt], ['Telegram', S.tg]
       ].filter((x) => x[1]).map((x) => `<a href="${safe(x[1])}" target="_blank" rel="noopener">${x[0]}</a>`);
       if (S.mail) lk.push(`<a href="mailto:${e(S.mail)}">${e(S.mail)}</a>`);
       if ($('#foot-links')) $('#foot-links').innerHTML = lk.join('');
@@ -1377,8 +1523,7 @@
       ['Funding Futures', 'Server', 'Empowering traders', 'Empowering traders. Funding futures.']
     ];
 
-    const heroWrap = $('#hero-wrap');
-    const st = $('#stage');
+    const heroWrap = $('#hero-wrap'), st = $('#stage');
     let W, H, BW, BH, mob, ring = [], RL = 0, B = [], act = [], mode = 'orbit', cat = new Set(), qs = '', ph = 0, pv = 0, hov = -1, foc = -1, mx = .5, my = .5, drag = null, ringDrag = null, shelf = new Set(), sel = -1, mem = 0;
 
     function size() {
@@ -1632,7 +1777,6 @@
     $('#cta').onclick = () => setMode(mode === 'grid' ? 'orbit' : 'grid');
     document.querySelector('.seg').onclick = (ev) => { const b = ev.target.closest('button'); if (b) setMode(b.dataset.m); };
 
-    // Spin ring by dragging empty space in #stage (keeps vertical page scroll smooth)
     st.addEventListener('pointerdown', (ev) => {
       if (foc < 0 && mode === 'orbit' && !ev.target.closest('.bk')) {
         ringDrag = { lx: ev.clientX };
@@ -1676,15 +1820,10 @@
       else { s.v.x += d.vx * .15; s.v.y += d.vy * .15; toast(['Nice throw.', 'It always comes back.', 'Gravity: optional.'][Math.random() * 3 | 0]); }
     });
 
-    // Horizontal wheel or Shift+Wheel spins the orbit without blocking vertical page scroll
     heroWrap.addEventListener('wheel', (ev) => {
       if (foc >= 0 || mode !== 'orbit') return;
-      if (Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) {
-        pv += ev.deltaX * .00009;
-      } else if (ev.shiftKey) {
-        ev.preventDefault();
-        pv += ev.deltaY * .00009;
-      }
+      if (Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) pv += ev.deltaX * .00009;
+      else if (ev.shiftKey) { ev.preventDefault(); pv += ev.deltaY * .00009; }
     }, { passive: false });
 
     addEventListener('keydown', (ev) => {
@@ -1707,9 +1846,16 @@
     };
 
     // ============================================================
-    // BELOW-THE-FOLD DESK, PROP VAULT, LEDGER & CHART
+    // FLOATING NAV + 3D TILT + SLIDING TABS + INTERACTIVE DECK
     // ============================================================
-    // Mobile nav drawer
+    const floatNav = $('#float-nav');
+    function checkFloatNav() {
+      if (!floatNav) return;
+      floatNav.classList.toggle('vis', window.scrollY > Math.max(360, (heroWrap.clientHeight || 700) * .72));
+    }
+    addEventListener('scroll', checkFloatNav, { passive: true });
+    checkFloatNav();
+
     const menuToggle = $('#menu-toggle'), mobileMenu = $('#mobile-menu');
     if (menuToggle && mobileMenu) {
       menuToggle.addEventListener('click', () => {
@@ -1721,6 +1867,136 @@
         menuToggle.setAttribute('aria-expanded', 'false');
       }));
     }
+
+    // Bind 3D cursor tilt + specular sheen to any [data-tilt] card
+    function bindTiltCards() {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      $$('[data-tilt]').forEach((el) => {
+        if (el.dataset.tiltBound) return;
+        el.dataset.tiltBound = '1';
+        el.addEventListener('pointermove', (ev) => {
+          const r = el.getBoundingClientRect();
+          const px = (ev.clientX - r.left) / Math.max(1, r.width) - .5;
+          const py = (ev.clientY - r.top) / Math.max(1, r.height) - .5;
+          el.style.setProperty('--rx', `${(-py * 9).toFixed(2)}deg`);
+          el.style.setProperty('--ry', `${(px * 11).toFixed(2)}deg`);
+          el.style.setProperty('--tz', '12px');
+          el.style.setProperty('--gx', `${(px * 70).toFixed(1)}%`);
+          el.style.setProperty('--sh-op', '1');
+        });
+        el.addEventListener('pointerleave', () => {
+          el.style.setProperty('--rx', '0deg');
+          el.style.setProperty('--ry', '0deg');
+          el.style.setProperty('--tz', '0px');
+          el.style.setProperty('--gx', '-40%');
+          el.style.setProperty('--sh-op', '0');
+        });
+      });
+    }
+
+    // Sliding pill indicator helper
+    function updateSlideInd(container) {
+      if (!container) return;
+      const ind = container.querySelector('.slide-ind');
+      const active = container.querySelector('button.active');
+      if (!ind || !active) return;
+      ind.style.width = `${active.offsetWidth}px`;
+      ind.style.transform = `translateX(${active.offsetLeft - 3}px)`;
+    }
+    $$('.slide-tabs').forEach((c) => updateSlideInd(c));
+    addEventListener('resize', () => $$('.slide-tabs').forEach((c) => updateSlideInd(c)));
+
+    // Interactive 3D Stacked Desk Deck
+    const DESK_CARDS = [
+      { idx: '01 // MARKET BREAKDOWNS', tag: 'Daily Pre-Market', title: 'Pre-Session Analysis & Execution Maps', body: 'Directional bias, higher-timeframe liquidity draws, and invalidation zones shared ahead of London and New York open across FX majors, Gold, and US Indices.', footL: 'Instruments: <b>XAUUSD · EURUSD · NAS100</b>', footR: 'Free Access', col: '#2b7bff' },
+      { idx: '02 // PROP INTELLIGENCE', tag: 'Verified Codes', title: 'Discounted Evaluations Vault', body: 'Vetted prop firm partner codes maintained in one live vault—paired with an account-tier savings calculator so you never test expired coupons.', footL: 'Status: <b>Maintained by Desk</b>', footR: 'Partner Vault', col: '#f26b1d' },
+      { idx: '03 // COMMUNITY DROPS', tag: 'Recurring', title: 'Funded Account Giveaways', body: 'Active server giveaways for funded evaluation challenges and community rewards, open directly to members inside the Discord.', footL: 'Entry: <b>Discord Announcements</b>', footR: 'Member Perks', col: '#2ee59d' },
+      { idx: '04 // SERVER LIQUIDITY DESK', tag: 'Crypto ↔ INR', title: 'Trusted P2P in the Server', body: 'Clean Crypto ↔ INR settlements with structured ticket tracking, live rate confirmation, and escrow verification inside Discord.', footL: 'Rails: <b>USDT · INR Escrow</b>', footR: 'Verified Desk', col: '#c9b8ee' }
+    ];
+    let dkIdx = 0;
+    const deckStage = $('#deck-stage');
+    if (deckStage) {
+      deckStage.innerHTML = DESK_CARDS.map((c, i) => `
+        <article class="dcard" data-dk-card="${i}">
+          <div class="dcard-stripe" style="background:${c.col}"></div>
+          <div class="cell-top">
+            <span class="cell-idx">${c.idx}</span>
+            <span class="cell-tag">${c.tag}</span>
+          </div>
+          <div class="dcard-body">
+            <h3>${c.title}</h3>
+            <p>${c.body}</p>
+          </div>
+          <div class="dcard-foot">
+            <span>${c.footL}</span>
+            <b>${c.footR}</b>
+          </div>
+        </article>
+      `).join('');
+
+      let dkDrag = null;
+      function layoutDeck(dragDX = 0) {
+        const cards = [...deckStage.querySelectorAll('.dcard')];
+        const n = cards.length;
+        cards.forEach((card, i) => {
+          const offset = (i - dkIdx + n) % n;
+          if (offset === 0) {
+            card.style.zIndex = 20;
+            card.style.opacity = 1;
+            const rot = dragDX * .05;
+            card.style.transform = `translate3d(${dragDX}px, 0px, 0px) rotateZ(${rot}deg) scale(1)`;
+            card.style.setProperty('--gx', `${dragDX * .25}%`);
+          } else {
+            card.style.zIndex = 20 - offset;
+            card.style.opacity = offset === 3 ? .48 : (1 - offset * .18);
+            const ty = offset * 14;
+            const tz = -offset * 46;
+            const sc = 1 - offset * .045;
+            const rz = (offset % 2 ? 1 : -1) * offset * 1.4;
+            card.style.transform = `translate3d(${offset * 8}px, ${ty}px, ${tz}px) rotateZ(${rz}deg) scale(${sc})`;
+          }
+        });
+        $$('.dk-pill').forEach((p, idx) => p.classList.toggle('on', idx === dkIdx));
+      }
+
+      function stepDeck(d) { dkIdx = (dkIdx + d + DESK_CARDS.length) % DESK_CARDS.length; layoutDeck(); }
+      layoutDeck();
+
+      $('#dk-prev').onclick = () => stepDeck(-1);
+      $('#dk-next').onclick = () => stepDeck(1);
+      $$('.dk-pill').forEach((p) => p.addEventListener('click', () => { dkIdx = Number(p.dataset.dk); layoutDeck(); }));
+
+      deckStage.addEventListener('pointerdown', (ev) => {
+        dkDrag = { sx: ev.clientX, dx: 0 };
+        deckStage.querySelectorAll('.dcard').forEach((c) => { c.style.transition = 'none'; });
+      });
+      addEventListener('pointermove', (ev) => {
+        if (!dkDrag) return;
+        dkDrag.dx = ev.clientX - dkDrag.sx;
+        layoutDeck(dkDrag.dx);
+      });
+      addEventListener('pointerup', () => {
+        if (!dkDrag) return;
+        const dx = dkDrag.dx;
+        dkDrag = null;
+        deckStage.querySelectorAll('.dcard').forEach((c) => { c.style.transition = ''; });
+        if (Math.abs(dx) > 48) stepDeck(dx < 0 ? 1 : -1);
+        else if (Math.abs(dx) < 6) stepDeck(1);
+        else layoutDeck();
+      });
+    }
+
+    // P2P 3-Step Spring Rail
+    const p2pFill = $('#p2p-fill');
+    $$('.p2p-step').forEach((btn) => {
+      const activate = () => {
+        const s = Number(btn.dataset.step);
+        $$('.p2p-step').forEach((b) => b.classList.toggle('on', b === btn));
+        if (p2pFill) p2pFill.style.width = `${(s / 3) * 100}%`;
+      };
+      btn.addEventListener('click', activate);
+      btn.addEventListener('pointerenter', activate);
+    });
 
     // Real-time FX Session Clock (UTC)
     const SESSIONS = [
@@ -1771,41 +2047,53 @@
         box.innerHTML = `<div class="empty-box" style="grid-column:1/-1;"><p>No matching firms for "${e(firmQuery)}".</p></div>`;
         return;
       }
-      box.innerHTML = list.map((f) => {
+      box.innerHTML = list.map((f, idx) => {
         const pct = parseDiscountPct(f.discount);
         const saved = pct ? Math.round((selectedTier.fee * pct) / 100) : null;
         const tierLabel = `$${selectedTier.size / 1000}K`;
+        const bIdx = B.findIndex((b) => b.kind === 'firm' && b.title === f.name);
+        const accent = /^#[0-9a-f]{6}$/i.test(f.color || '') ? f.color : PAL[idx % 12][0];
         return `
-          <article class="firm-card">
-            <div>
-              <div class="firm-head">
-                <h3 class="firm-name">${e(f.name)}</h3>
-                ${f.discount ? `<span class="firm-disc">${e(f.discount)}</span>` : ''}
+          <div class="t3d-wrap">
+            <article class="firm-card t3d" data-tilt style="--pass-col:${accent}">
+              <div class="firm-spine"></div>
+              <div>
+                <div class="firm-head">
+                  <h3 class="firm-name">${e(f.name)}</h3>
+                  ${f.discount ? `<span class="firm-disc">${e(f.discount)}</span>` : ''}
+                </div>
+                <p class="firm-est">${saved !== null ? `Est. <b>~$${saved} saved</b> on a typical ${tierLabel} challenge` : `Verified partner discount for ${tierLabel}+ evaluations`}</p>
               </div>
-              <p class="firm-est">${saved !== null ? `Est. <b>~$${saved} saved</b> on a typical ${tierLabel} challenge` : `Verified partner discount for ${tierLabel}+ evaluations`}</p>
-            </div>
-            <button type="button" class="code-btn" data-copy="${e(f.code)}" aria-label="Copy code ${e(f.code)}">
-              <span class="code-val">${e(f.code)}</span>
-              <span class="code-hint">Copy code</span>
-            </button>
-            <div class="firm-foot">
-              <span class="mono" style="font-size:11.5px;">Apply at checkout</span>
-              ${f.url ? `<a class="firm-link" href="${safe(f.url)}" target="_blank" rel="noopener">Visit ${e(f.name)} &rarr;</a>` : `<span>Partner code</span>`}
-            </div>
-          </article>`;
+              <button type="button" class="code-btn" data-copy="${e(f.code)}" aria-label="Copy code ${e(f.code)}">
+                <span class="code-val">${e(f.code)}</span>
+                <span class="code-hint">Copy code</span>
+              </button>
+              <div class="firm-foot">
+                ${bIdx >= 0 ? `<button type="button" class="book-jump" data-open-book="${bIdx}">Open 3D book &uarr;</button>` : `<span class="mono" style="font-size:11px;">Apply at checkout</span>`}
+                ${f.url ? `<a class="firm-link" href="${safe(f.url)}" target="_blank" rel="noopener">Visit ${e(f.name)} &rarr;</a>` : `<span>Partner code</span>`}
+              </div>
+            </article>
+          </div>`;
       }).join('');
+      bindTiltCards();
     }
 
-    $$('.size-btn').forEach((btn) => btn.addEventListener('click', () => {
-      $$('.size-btn').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      selectedTier = { size: Number(btn.dataset.size), fee: Number(btn.dataset.fee) };
-      renderFirms();
-    }));
+    const sizePicker = $('#size-picker');
+    if (sizePicker) {
+      sizePicker.querySelectorAll('button').forEach((btn) => btn.addEventListener('click', () => {
+        sizePicker.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        updateSlideInd(sizePicker);
+        selectedTier = { size: Number(btn.dataset.size), fee: Number(btn.dataset.fee) };
+        renderFirms();
+      }));
+    }
 
     if ($('#firm-search')) $('#firm-search').addEventListener('input', (ev) => { firmQuery = ev.target.value; renderFirms(); });
 
     document.addEventListener('click', async (ev) => {
+      const jb = ev.target.closest('[data-open-book]');
+      if (jb) { openBook(Number(jb.dataset.openBook)); return; }
       const btn = ev.target.closest('[data-copy]');
       if (!btn) return;
       const code = btn.dataset.copy, hint = btn.querySelector('.code-hint');
@@ -1818,17 +2106,19 @@
 
     // Payouts & Trades Ledger + Lightbox
     let postsData = [];
+    const postTabs = $('#post-tabs');
     function renderPosts(kind) {
-      $$('.tab-btn').forEach((b) => {
-        const on = b.dataset.k === kind;
-        b.classList.toggle('active', on);
-        b.setAttribute('aria-selected', String(on));
-      });
+      if (postTabs) {
+        postTabs.querySelectorAll('button').forEach((b) => {
+          const on = b.dataset.k === kind;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', String(on));
+        });
+        updateSlideInd(postTabs);
+      }
       const box = $('#posts');
       if (!box) return;
-      const filtered = kind === 'all'
-        ? postsData.filter((p) => p.type !== 'perk')
-        : postsData.filter((p) => p.type === kind);
+      const filtered = kind === 'all' ? postsData.filter((p) => p.type !== 'perk') : postsData.filter((p) => p.type === kind);
       if (!filtered.length) {
         const label = kind === 'all' ? 'entries' : `${kind}s`;
         box.innerHTML = `<div class="empty-box" style="grid-column:1/-1;"><p>No ${label} posted on the web ledger yet. Live breakdowns and payouts are shared daily in Discord.</p><a class="btn sm" href="${safe(S.discord)}" target="_blank" rel="noopener">View Live in Discord</a></div>`;
@@ -1836,26 +2126,30 @@
       }
       box.innerHTML = filtered.map((p) => {
         const imgUrl = p.image ? safe(p.image) : '';
+        const bIdx = B.findIndex((b) => (b.kind === 'trade' || b.kind === 'payout') && b.title === p.title);
         return `
-          <article class="post-card">
-            <div class="post-meta">
-              <span class="post-kind">${e(p.type || 'entry')}</span>
-              <span>${e(p.date || '')}</span>
-            </div>
-            ${p.amount ? `<div class="post-amt">${e(p.amount)}</div>` : ''}
-            <h3 class="post-title">${e(p.title)}</h3>
-            ${p.detail ? `<p class="post-detail">${e(p.detail)}</p>` : ''}
-            ${imgUrl && imgUrl !== '#' ? `<button type="button" class="post-img-btn" data-lb-src="${imgUrl}" data-lb-title="${e(p.title)}"><img src="${imgUrl}" alt="${e(p.title)}" loading="lazy"></button>` : ''}
-          </article>`;
+          <div class="t3d-wrap">
+            <article class="post-card t3d" data-tilt>
+              <div class="post-meta">
+                <span class="post-kind">${e(p.type || 'entry')}</span>
+                <span>${e(p.date || '')}</span>
+              </div>
+              ${p.amount ? `<div class="post-amt">${e(p.amount)}</div>` : ''}
+              <h3 class="post-title">${e(p.title)}</h3>
+              ${p.detail ? `<p class="post-detail">${e(p.detail)}</p>` : ''}
+              ${imgUrl && imgUrl !== '#' ? `<button type="button" class="post-img-btn" data-lb-src="${imgUrl}" data-lb-title="${e(p.title)}"><img src="${imgUrl}" alt="${e(p.title)}" loading="lazy"></button>` : ''}
+              ${bIdx >= 0 ? `<div style="margin-top:4px;"><button type="button" class="book-jump" data-open-book="${bIdx}">Open 3D book &uarr;</button></div>` : ''}
+            </article>
+          </div>`;
       }).join('');
+      bindTiltCards();
     }
-    $$('.tab-btn').forEach((b) => b.addEventListener('click', () => renderPosts(b.dataset.k)));
+    if (postTabs) postTabs.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => renderPosts(b.dataset.k)));
 
     const lb = $('#lightbox'), lbImg = $('#lb-img'), lbTitle = $('#lb-title');
     function openLightbox(src, title) {
       if (!lb || !lbImg || !src) return;
-      lbImg.src = src;
-      lbImg.alt = title || 'Proof image';
+      lbImg.src = src; lbImg.alt = title || 'Proof image';
       if (lbTitle) lbTitle.textContent = title || 'Proof Viewer';
       lb.classList.add('open');
     }
@@ -1871,15 +2165,16 @@
     });
     if ($('#lb-close')) $('#lb-close').addEventListener('click', closeLightbox);
 
-    // Interactive Desk Candlestick Terminal (theme-aware)
+    // Morphing Candlestick Terminal (interpolates between pairs smoothly!)
     const PAIR_PRESETS = {
       XAUUSD: { base: 2648.4, step: 2.8, dec: 2, bias: 'London Liquidity Sweep' },
       EURUSD: { base: 1.0842, step: 0.0011, dec: 4, bias: 'NY Session Continuation' },
       NAS100: { base: 21140.5, step: 28, dec: 1, bias: 'Opening Range Break' },
       BTCUSD: { base: 96420, step: 340, dec: 0, bias: 'HTF Demand Reclaim' }
     };
-    let currentPair = 'XAUUSD', candles = [], hoverIdx = -1;
-    function buildCandles(pair) {
+    let currentPair = 'XAUUSD', candles = [], dispCandles = [], hoverIdx = -1, morphAnim = null;
+
+    function genSeries(pair) {
       const cfg = PAIR_PRESETS[pair], arr = [];
       let price = cfg.base - cfg.step * 6;
       for (let i = 0; i < 46; i++) {
@@ -1888,13 +2183,54 @@
         arr.push({ o, c, h: Math.max(o, c) + Math.random() * cfg.step * .85, l: Math.min(o, c) - Math.random() * cfg.step * .85, v: .25 + Math.random() * .75 });
         price = c;
       }
-      candles = arr;
-      updateTermHeader();
+      return arr;
     }
+
+    function buildCandles(pair, animate = false) {
+      const next = genSeries(pair);
+      if (!animate || !dispCandles.length) {
+        candles = next;
+        dispCandles = next.map((c) => ({ ...c }));
+        updateTermHeader();
+        drawChart();
+        return;
+      }
+      // Normalize starting shapes into target range before morphing smoothly
+      const nHi = Math.max(...next.map((c) => c.h)), nLo = Math.min(...next.map((c) => c.l));
+      const oHi = Math.max(...dispCandles.map((c) => c.h)), oLo = Math.min(...dispCandles.map((c) => c.l));
+      const oSpan = Math.max(1e-6, oHi - oLo), nSpan = Math.max(1e-6, nHi - nLo);
+      const from = dispCandles.map((c) => ({
+        o: nLo + ((c.o - oLo) / oSpan) * nSpan,
+        c: nLo + ((c.c - oLo) / oSpan) * nSpan,
+        h: nLo + ((c.h - oLo) / oSpan) * nSpan,
+        l: nLo + ((c.l - oLo) / oSpan) * nSpan,
+        v: c.v
+      }));
+      candles = next;
+      if (morphAnim) cancelAnimationFrame(morphAnim);
+      const t0 = performance.now(), dur = 460;
+      const step = (now) => {
+        const u = Math.min(1, (now - t0) / dur);
+        const e1 = 1 - Math.pow(1 - u, 3);
+        dispCandles = candles.map((tg, i) => ({
+          o: from[i].o + (tg.o - from[i].o) * e1,
+          c: from[i].c + (tg.c - from[i].c) * e1,
+          h: from[i].h + (tg.h - from[i].h) * e1,
+          l: from[i].l + (tg.l - from[i].l) * e1,
+          v: from[i].v + (tg.v - from[i].v) * e1
+        }));
+        updateTermHeader();
+        drawChart();
+        if (u < 1) morphAnim = requestAnimationFrame(step);
+      };
+      morphAnim = requestAnimationFrame(step);
+    }
+
     function fmtPrice(val, dec) { return Number(val).toFixed(dec); }
     function updateTermHeader() {
-      if (!candles.length) return;
-      const cfg = PAIR_PRESETS[currentPair], last = candles[candles.length - 1], active = hoverIdx >= 0 && candles[hoverIdx] ? candles[hoverIdx] : last;
+      const src = dispCandles.length ? dispCandles : candles;
+      if (!src.length) return;
+      const cfg = PAIR_PRESETS[currentPair], last = candles[candles.length - 1], active = hoverIdx >= 0 && src[hoverIdx] ? src[hoverIdx] : last;
       const pct = ((last.c - candles[0].o) / candles[0].o) * 100;
       $('#term-last').textContent = fmtPrice(last.c, cfg.dec);
       const de = $('#term-delta');
@@ -1911,14 +2247,15 @@
 
     const canvas = $('#desk-canvas'), wrap = $('#term-wrap'), ctx = canvas ? canvas.getContext('2d') : null;
     function drawChart() {
-      if (!canvas || !ctx || !candles.length) return;
+      const src = dispCandles.length ? dispCandles : candles;
+      if (!canvas || !ctx || !src.length) return;
       const isDark = theme === 'dark';
       const dpr = window.devicePixelRatio || 1, rect = wrap.getBoundingClientRect();
       const w = Math.max(280, Math.floor(rect.width)), h = Math.max(180, Math.floor(rect.height));
       if (canvas.width !== w * dpr || canvas.height !== h * dpr) { canvas.width = w * dpr; canvas.height = h * dpr; }
       ctx.save(); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
       const padTop = 36, padBot = 28, padRight = 64, padLeft = 14, plotW = w - padLeft - padRight, plotH = h - padTop - padBot;
-      const hi = Math.max(...candles.map((c) => c.h)), lo = Math.min(...candles.map((c) => c.l)), span = Math.max(1e-6, hi - lo);
+      const hi = Math.max(...src.map((c) => c.h)), lo = Math.min(...src.map((c) => c.l)), span = Math.max(1e-6, hi - lo);
       const yOf = (p) => padTop + ((hi - p) / span) * plotH, cfg = PAIR_PRESETS[currentPair];
 
       ctx.font = '10.5px "JetBrains Mono", monospace';
@@ -1936,8 +2273,8 @@
       ctx.beginPath(); ctx.moveTo(padLeft, yOf(hi)); ctx.lineTo(w - padRight, yOf(hi)); ctx.stroke();
       ctx.setLineDash([]);
 
-      const stepW = plotW / candles.length, bodyW = Math.max(3, stepW * .56);
-      candles.forEach((c, idx) => {
+      const stepW = plotW / src.length, bodyW = Math.max(3, stepW * .56);
+      src.forEach((c, idx) => {
         const cx = padLeft + idx * stepW + stepW / 2, bull = c.c >= c.o;
         const vh = c.v * 18;
         ctx.fillStyle = bull ? (isDark ? 'rgba(43,123,255,.16)' : 'rgba(20,20,20,.1)') : (isDark ? 'rgba(99,117,143,.14)' : 'rgba(134,130,122,.14)');
@@ -1949,7 +2286,7 @@
         ctx.fillRect(cx - bodyW / 2, top, bodyW, Math.max(2, bot - top));
       });
 
-      const lastC = candles[candles.length - 1], ly = yOf(lastC.c);
+      const lastC = src[src.length - 1], ly = yOf(lastC.c);
       ctx.setLineDash([2, 3]);
       ctx.strokeStyle = isDark ? 'rgba(115,173,255,.65)' : 'rgba(20,20,20,.45)';
       ctx.beginPath(); ctx.moveTo(padLeft, ly); ctx.lineTo(w - padRight, ly); ctx.stroke();
@@ -1959,17 +2296,18 @@
       ctx.fillStyle = '#ffffff';
       ctx.fillText(fmtPrice(lastC.c, cfg.dec), w - padRight + 8, ly + 3.5);
 
-      if (hoverIdx >= 0 && candles[hoverIdx]) {
-        const hc = candles[hoverIdx], hx = padLeft + hoverIdx * stepW + stepW / 2, hy = yOf(hc.c);
+      if (hoverIdx >= 0 && src[hoverIdx]) {
+        const hc = src[hoverIdx], hx = padLeft + hoverIdx * stepW + stepW / 2, hy = yOf(hc.c);
         ctx.strokeStyle = isDark ? 'rgba(238,243,251,.28)' : 'rgba(20,20,20,.25)';
         ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(hx, padTop); ctx.lineTo(hx, h - padBot); ctx.moveTo(padLeft, hy); ctx.lineTo(w - padRight, hy); ctx.stroke();
       }
       ctx.restore();
     }
 
+    const pairTabs = $('#pair-tabs');
     if (wrap && canvas) {
       chartReady = true;
-      buildCandles(currentPair); drawChart();
+      buildCandles(currentPair, false);
       addEventListener('resize', drawChart);
       wrap.addEventListener('pointermove', (ev) => {
         const rect = wrap.getBoundingClientRect();
@@ -1978,27 +2316,33 @@
         updateTermHeader(); drawChart();
       });
       wrap.addEventListener('pointerleave', () => { hoverIdx = -1; updateTermHeader(); drawChart(); });
-      $$('.pair-btn').forEach((btn) => btn.addEventListener('click', () => {
-        $$('.pair-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentPair = btn.dataset.pair;
-        hoverIdx = -1;
-        buildCandles(currentPair); drawChart();
-      }));
+      if (pairTabs) {
+        pairTabs.querySelectorAll('button').forEach((btn) => btn.addEventListener('click', () => {
+          pairTabs.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          updateSlideInd(pairTabs);
+          currentPair = btn.dataset.pair;
+          hoverIdx = -1;
+          buildCandles(currentPair, true);
+        }));
+      }
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         setInterval(() => {
           if (!candles.length) return;
-          const cfg = PAIR_PRESETS[currentPair], lastC = candles[candles.length - 1];
+          const cfg = PAIR_PRESETS[currentPair], lastC = candles[candles.length - 1], dispLast = dispCandles[dispCandles.length - 1];
           lastC.c += (Math.random() - .49) * cfg.step * .28;
           lastC.h = Math.max(lastC.h, lastC.c);
           lastC.l = Math.min(lastC.l, lastC.c);
+          if (dispLast) { dispLast.c = lastC.c; dispLast.h = lastC.h; dispLast.l = lastC.l; }
           updateTermHeader(); drawChart();
         }, 950);
       }
     }
 
-    // Scroll reveal
-    const reveals = $$('.reveal');
+    bindTiltCards();
+
+    // Scroll reveal for titles & blocks
+    const reveals = $$('.reveal, .reveal-title');
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((entries) => {
         entries.forEach((en) => {
@@ -2007,46 +2351,38 @@
             io.unobserve(en.target);
           }
         });
-      }, { threshold: .04, rootMargin: '0px 0px 40px 0px' });
+      }, { threshold: .05, rootMargin: '0px 0px 40px 0px' });
       reveals.forEach((el) => io.observe(el));
     } else {
       reveals.forEach((el) => el.classList.add('in'));
     }
 
     // ============================================================
-    // DATA HYDRATION FROM WORKER API
+    // DATA HYDRATION FROM WORKER / PAGES API
     // ============================================================
     fetch('/api/stats')
-      .then((r) => r.json())
+      .then((r) => (r.ok ? r.json() : {}))
       .then((d) => {
         if (d.members) {
           mem = d.members;
           if ($('#mn')) $('#mn').textContent = mem.toLocaleString();
-          if ($('#m-mem')) $('#m-mem').textContent = mem.toLocaleString();
         }
-        if (d.online) {
-          if ($('#m-online')) $('#m-online').textContent = d.online.toLocaleString();
-          if ($('#online-pill')) $('#online-pill').textContent = `${d.online.toLocaleString()} Online in Discord`;
+        if (d.online && $('#online-pill')) {
+          $('#online-pill').textContent = `${d.online.toLocaleString()} Online in Discord`;
         }
       })
-      .catch(() => {
-        if ($('#m-mem')) $('#m-mem').textContent = 'Live';
-        if ($('#m-online')) $('#m-online').textContent = 'Active';
-      });
+      .catch(() => {});
 
     Promise.all([
-      fetch('/api/firms').then((r) => r.json()).catch(() => []),
-      fetch('/api/posts').then((r) => r.json()).catch(() => []),
-      fetch('/api/settings').then((r) => r.json()).catch(() => ({}))
+      fetch('/api/firms').then((r) => (r.ok ? r.json() : [])).catch(() => []),
+      fetch('/api/posts').then((r) => (r.ok ? r.json() : [])).catch(() => []),
+      fetch('/api/settings').then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
     ]).then(([f, p, cfg]) => {
-      S = { ...DEF, ...cfg };
+      S = { ...DEF, ...(cfg && typeof cfg === 'object' ? cfg : {}) };
       applySettings();
 
       firmsData = Array.isArray(f) ? f : [];
       postsData = Array.isArray(p) ? p : [];
-      if ($('#m-firms')) $('#m-firms').textContent = firmsData.length ? String(firmsData.length) : 'Live';
-      renderFirms();
-      renderPosts('payout');
 
       const mk = (q) => ({ kind: 'perk', cat: 'Server', title: q[0], author: q[2] || '', year: '', note: q[3] || '', color: q[4], meta: [['In the server', 'Yes'], ['Cost', 'Free'], ['Where', 'Discord']] });
       const pk = postsData.filter((x) => x.type === 'perk').map((x) => [x.title, 'Server', x.amount, x.detail, x.color]);
@@ -2061,6 +2397,8 @@
 
       size();
       build(list);
+      renderFirms();
+      renderPosts('payout');
       paintMb();
       drawShelf();
       requestAnimationFrame(frame);
